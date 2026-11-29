@@ -128,6 +128,11 @@ footer{max-width:860px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font
 .photo figcaption{padding:8px 12px;font-size:.85rem;line-height:1.4}
 .photo .credit{display:block;font-size:.72rem;opacity:.7;margin-top:3px}
 .photo .credit a{color:inherit}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px;padding:6px;align-items:start}
+.pgrid.one{grid-template-columns:1fr}
+.pgrid a{position:relative;display:block;border-radius:10px;overflow:hidden}
+.pgrid img{max-height:none;width:100%;height:auto;display:block}
+.ptag{position:absolute;left:6px;top:6px;background:rgba(43,33,24,.82);color:#fff;font-size:.72rem;font-weight:700;padding:3px 8px;border-radius:999px}
 h4.ch{margin:16px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
 .cattiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 6px}
 .cattile{border:0;padding:0;border-radius:14px;overflow:hidden;cursor:pointer;background:var(--card);text-align:left;box-shadow:0 1px 0 var(--line);font:inherit;color:inherit}
@@ -324,7 +329,7 @@ const heroSVG = (inner, label) => `<svg viewBox="0 0 340 220" preserveAspectRati
 
 /* ---------------- Speicher ---------------- */
 const STORE = 'werkstatt-v1';
-let state = {tanne: {H: 1200, w: 'auto'}, stern: {H: 600, t: 18, d: 80}, latte: {H: 1500, form: '75', size: 'auto'}, advent: {H: 600}, rentier: {H: 150}, masu: {H: 80}, fenster: {H: 300, lagen: '2'}, flocke: {H: 150}, tuete: {H: 280, n: '10'}, aqtanne: {H: 105}, schnee: {H: 105}, wichtel: {H: 145}, kette: {H: 145}, kugeln: {H: 105}, kranz: {H: 145}, robin: {H: 105}, lebkuchen: {H: 105}, dorf: {H: 2100}, nebel: {H: 2100}, polar: {H: 2100}, huette: {H: 2100}, bogen: {H: 600}, balken: {H: 500, q: '70'}, stammrentier: {H: 700}, popup: {H: 148}, licht: {H: 250, n: '5'}, garnwichtel: {H: 200, farbe: 'natur', art: 'luftig'}, poinsettie: {H: 145}, kerzen: {H: 105}, faden: {H: 250, motiv: 'stern'}, fmathe: {H: 250, N: '36', pat: 'stern'}, done: {}, buy: {}, step: {}};
+let state = {tanne: {H: 1200, w: 'auto'}, stern: {H: 600, t: 18, d: 80}, latte: {H: 1500, form: '75', size: 'auto'}, advent: {H: 600}, rentier: {H: 150}, masu: {H: 80}, fenster: {H: 300, lagen: '2'}, flocke: {H: 150}, tuete: {H: 280, n: '10'}, aqtanne: {H: 105}, schnee: {H: 105}, wichtel: {H: 145}, kette: {H: 145}, kugeln: {H: 105}, kranz: {H: 145}, robin: {H: 105}, lebkuchen: {H: 105}, dorf: {H: 2100}, nebel: {H: 2100}, polar: {H: 2100}, huette: {H: 2100}, bogen: {H: 600}, balken: {H: 500, q: '70'}, stammrentier: {H: 700}, popup: {H: 148}, licht: {H: 250, n: '5'}, garnwichtel: {H: 200, farbe: 'natur', art: 'luftig'}, poinsettie: {H: 145}, kerzen: {H: 105}, ranken: {H: 1480}, koenige: {H: 1480}, see: {H: 2970}, faden: {H: 250, motiv: 'stern'}, fmathe: {H: 250, N: '36', pat: 'stern'}, done: {}, buy: {}, step: {}};
 try { const s = JSON.parse(localStorage.getItem(STORE) || 'null'); if (s) { const d = JSON.parse(JSON.stringify(state)); state = Object.assign(state, s); for (const k of Object.keys(d)) if (d[k] && typeof d[k] === 'object' && 'H' in d[k]) state[k] = Object.assign({}, d[k], s[k]); state.step = Object.assign({}, s.step); } } catch (e) {}
 const save = () => { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} };
 
@@ -2667,6 +2672,142 @@ const garnwichtel = {
   }
 };
 
+/* ---- Malerei: Kugel-Ranken mit Lettering ---- */
+function rankenGeo(c) {
+  const {W, H} = c;
+  return {strands: [[.07, .38], [.25, .52], [.43, .3], [.6, .62], [.78, .5], [.93, .24]].map(([x, l], i) => ({x: x * W, len: l * H, ball: i % 2 === 0 || i === 5})), text: [.68 * W, .72 * H]};
+}
+function paintRanken(c) {
+  const {W, H} = c, g = rankenGeo(c), r = rng(911);
+  let o = paperBg(c), leaves = '', lines = '';
+  g.strands.forEach((s, i) => {
+    const pts = [];
+    for (let t = 0; t <= 1.0001; t += .05) pts.push([s.x + Math.sin(t * 5 + i) * W * .012 * (s.ball ? .3 : 1), t * s.len]);
+    lines += `<polyline points="${P2(pts)}" fill="none" stroke="#2b2b2b" stroke-width="1.1"/>`;
+    if (!s.ball || i % 3 !== 0) {
+      const n = Math.round(s.len / (H * .06));
+      for (let k = 1; k <= n; k++) {
+        const t = k / (n + 1), p = pts[Math.round(t * (pts.length - 1))], sg = k % 2 ? 1 : -1, L = W * (.03 + .01 * r()), a = (sg > 0 ? -25 : 205) + (r() - .5) * 30;
+        leaves += `<path d="${leafPath(p[0], p[1], L, L * .38, a)}" fill="${['#2e7d4f', '#3f9a62', '#1f6b45'][k % 3]}" fill-opacity=".85" stroke="#1d1d1d" stroke-width=".5"/>`;
+      }
+    }
+    if (s.ball) {
+      const e = pts[pts.length - 1], R = W * .028;
+      o += `<rect x="${f1(e[0] - R * .3)}" y="${f1(e[1])}" width="${f1(R * .6)}" height="${f1(R * .4)}" fill="#bbb" stroke="#333" stroke-width=".6"/><circle cx="${f1(e[0])}" cy="${f1(e[1] + R * 1.4)}" r="${f1(R)}" fill="#e79a9a" fill-opacity=".85" stroke="#2b2b2b" stroke-width=".9" filter="url(#f-wc2)"/><circle cx="${f1(e[0] - R * .35)}" cy="${f1(e[1] + R * 1.05)}" r="${f1(R * .22)}" fill="#fff" opacity=".7"/>`;
+    }
+  });
+  o += lines + `<g filter="url(#f-wc2)">${leaves}</g>`;
+  o += pText(c, g.text[0], g.text[1], 'merry', W * .06, '#1f1f1f') + pText(c, g.text[0], g.text[1] + H * .14, 'Christmas', W * .09, '#1f1f1f');
+  return o;
+}
+const ranken = mal2({
+  id: 'ranken', group: 'karten', presets: [1480, 2100], title: 'Kugel-Ranken mit Lettering', teaser: 'Feine Linien hängen von oben herab, daran Blättchen und rosa Kugeln – dazu ein handgeschriebenes „merry Christmas“. Schlicht und edel.',
+  tags: ['für alle', 'Fineliner + Aquarell', '40 Minuten'],
+  intro: 'Sechs dünne Fäden hängen unterschiedlich lang von der oberen Kante. An manchen wachsen kleine grüne Blätter, an anderen hängt eine rosa Christbaumkugel. Zuerst kommt die Farbe, danach zeichnest du alles mit dem Fineliner nach – dieser „Ink & Wash“-Stil sieht sofort professionell aus.',
+  legend: ['<b>Fäden</b> mit Fineliner von der Oberkante, alle verschieden lang', '<b>Blätter:</b> kleine Pinseltupfer, abwechselnd links und rechts', '<b>Kugeln</b> blassrosa, Glanzpunkt weiß lassen', '<b>Schrift</b> unten rechts: klein „merry“, groß „Christmas“'],
+  paint: paintRanken,
+  guides: c => { const g = rankenGeo(c); return g.strands.map((s, i) => guideLine(s.x, 0, s.x, s.len) + (i === 0 ? badge(s.x + 18, s.len * .5, 1) : '')).join('') + guideLine(g.text[0] - c.W * .25, g.text[1] + c.H * .14, g.text[0] + c.W * .25, g.text[1] + c.H * .14) + badge(g.text[0] + c.W * .27, g.text[1] + c.H * .1, 2); },
+  measures: c => { const g = rankenGeo(c); return [['Fäden', 6, g.strands.map(s => `<b>${cmOf(c, s.len)}</b>`).join(' · ') + ' cm lang', `Abstand von links: ${g.strands.map(s => cmOf(c, s.x)).join(' · ')} cm`], ['Schriftlinie', 1, `<b>${cmOf(c, g.text[1] + c.H * .14)} cm</b> von oben`, '„merry“ darüber, kleiner']]; },
+  extra: [], tools: ['Fineliner 0,3 mm (wasserfest!)'],
+  tech: [['Ink &', 'Wash', 'Erst Farbe, dann Linie: Blätter und Kugeln locker mit dem Pinsel tupfen, trocknen lassen und dann mit Fineliner umranden. Die Linie muss nicht genau passen – gerade das wirkt lebendig.'], ['Tupf', 'Blatt', 'Pinselspitze aufsetzen, kurz andrücken, abheben. Zwei Grüntöne abwechseln.'], ['Hand', 'lettering', '„Christmas“ langsam schreiben, Abstriche dicker (Stift fester drücken), Aufstriche dünn.']],
+  stepsF: c => [
+    {t: 'Fäden andeuten', b: '<p>Mit Bleistift ganz leicht sechs senkrechte Linien von der Oberkante, alle verschieden lang (Maße unter „Format & Maße“).</p>'},
+    {t: 'Blätter tupfen', b: '<p>Grün anmischen und kleine Blätter abwechselnd links und rechts an die Fäden tupfen. Zweiter, dunklerer Grünton dazwischen.</p>'},
+    {t: 'Kugeln', b: '<p>An drei Fäden unten eine blassrosa Kugel, oben links einen kleinen Glanzpunkt weiß lassen.</p>'},
+    {t: 'Trocknen', b: '<p>Mindestens 15 Minuten – sonst verläuft der Fineliner.</p>'},
+    {t: 'Nachzeichnen', b: '<p>Fäden, Blattkonturen, Blattadern und Kugelkappen mit Fineliner zeichnen. Bleistift wegradieren.</p>'},
+    {t: 'Schrift', b: '<p>Unten rechts klein „merry“, darunter groß „Christmas“ – vorher auf Schmierpapier üben.</p>'}]
+});
+
+/* ---- Malerei: Drei Könige an der Krippe ---- */
+function lineLetter(c, x, y, w, txt, size) {
+  return `<line x1="${f1(x)}" y1="${f1(y - size * .22)}" x2="${f1(x + w)}" y2="${f1(y - size * .22)}" stroke="#2b2b2b" stroke-width=".8"/><text x="${f1(x + w * .08)}" y="${f1(y)}" font-family="${SCRIPT}" font-size="${f1(size)}" letter-spacing="${f1(size * .55)}" fill="#2b2b2b">${txt}</text>`;
+}
+function koenigeGeo(c) { const {W, H} = c; return {kings: [.22, .33, .44].map((x, i) => ({x: x * W, yb: .62 * H, h: (.38 - i * .02) * H, w: .065 * W})), crib: {x: .78 * W, y: .52 * H, w: .2 * W, h: .12 * H}, l1: .74 * H, l2: .86 * H}; }
+function paintKoenige(c) {
+  const {W, H} = c, g = koenigeGeo(c);
+  let o = paperBg(c), wc = '';
+  g.kings.forEach((k, i) => {
+    const top = k.yb - k.h, hr = k.w * .48;
+    wc += `<path d="M${f1(k.x - k.w * .4)} ${f1(top + hr * 2.4)} Q${f1(k.x - k.w * .6)} ${f1(k.yb)} ${f1(k.x)} ${f1(k.yb)} Q${f1(k.x + k.w * .6)} ${f1(k.yb)} ${f1(k.x + k.w * .4)} ${f1(top + hr * 2.4)}Z" fill="${['#d2452e', '#c93b2a', '#d85237'][i]}" fill-opacity=".85"/>`;
+    wc += `<ellipse cx="${f1(k.x)}" cy="${f1(top + hr * 1.2)}" rx="${f1(hr * .8)}" ry="${f1(hr)}" fill="#e8964a" fill-opacity=".85"/>`;
+    o += `<polyline points="${P2([[k.x - hr * .7, top + hr * .25], [k.x - hr * .7, top - hr * .5], [k.x - hr * .25, top - hr * .05], [k.x, top - hr * .6], [k.x + hr * .25, top - hr * .05], [k.x + hr * .7, top - hr * .5], [k.x + hr * .7, top + hr * .25]])}" fill="#e7c14a" stroke="#2b2b2b" stroke-width=".8"/>`;
+    o += `<rect x="${f1(k.x - k.w * .1)}" y="${f1(top + hr * 3.6 + i * hr)}" width="${f1(k.w * .2)}" height="${f1(k.w * .2)}" fill="none" stroke="#2b2b2b" stroke-width=".8"/>`;
+  });
+  const b = g.crib;
+  wc += `<path d="M${f1(b.x - b.w / 2)} ${f1(b.y)} Q${f1(b.x)} ${f1(b.y - b.h * .7)} ${f1(b.x + b.w / 2)} ${f1(b.y)}Z" fill="#f0c93a" fill-opacity=".9"/>`;
+  wc += `<polygon points="${P2([[b.x - b.w / 2, b.y], [b.x + b.w / 2, b.y], [b.x + b.w * .38, b.y + b.h * .55], [b.x - b.w * .38, b.y + b.h * .55]])}" fill="#a0673e" fill-opacity=".85"/>`;
+  o = paperBg(c) + `<g filter="url(#f-wc2)">${wc}</g>` + o.slice(paperBg(c).length);
+  o += `<g stroke="#2b2b2b" stroke-width=".9" fill="none"><line x1="${f1(b.x - b.w * .3)}" y1="${f1(b.y + b.h * .5)}" x2="${f1(b.x - b.w * .45)}" y2="${f1(b.y + b.h)}"/><line x1="${f1(b.x - b.w * .3)}" y1="${f1(b.y + b.h * .5)}" x2="${f1(b.x - b.w * .1)}" y2="${f1(b.y + b.h)}"/><line x1="${f1(b.x + b.w * .3)}" y1="${f1(b.y + b.h * .5)}" x2="${f1(b.x + b.w * .45)}" y2="${f1(b.y + b.h)}"/><line x1="${f1(b.x + b.w * .3)}" y1="${f1(b.y + b.h * .5)}" x2="${f1(b.x + b.w * .1)}" y2="${f1(b.y + b.h)}"/></g>`;
+  o += lineLetter(c, .1 * W, g.l1, .58 * W, 'frohe', W * .045) + lineLetter(c, .1 * W, g.l2, .62 * W, 'weihnachten', W * .045);
+  return o;
+}
+const koenige = mal2({
+  id: 'koenige', group: 'karten', presets: [1480, 2100], title: 'Drei Könige an der Krippe', teaser: 'Drei rote Könige mit goldenen Kronen stehen in einer Reihe vor der Krippe – ganz einfache Formen, dazu ein Linien-Lettering.',
+  tags: ['für alle', 'ab 6 Jahren', '30 Minuten'],
+  intro: 'Die Könige bestehen nur aus einem langen roten Tropfen als Mantel und einem Kreis als Kopf. Eine Zickzack-Krone in Gold, ein kleines Geschenk vor dem Bauch – fertig! Rechts steht die Krippe mit gelbem Stroh. Unten schreibst du „frohe weihnachten“ im Linien-Lettering.',
+  legend: ['<b>Mäntel:</b> lange rote Tropfen, unten rund', '<b>Köpfe</b> hautfarben, oben drauf die Zickzack-Krone', '<b>Krippe:</b> braunes Trapez, gelber Strohhügel, gekreuzte Beine', '<b>Linien-Lettering:</b> erst die Linie, dann die Buchstaben daran'],
+  paint: paintKoenige,
+  guides: c => { const g = koenigeGeo(c); return guideLine(0, g.kings[0].yb, c.W, g.kings[0].yb) + badge(16, g.kings[0].yb - 16, 1) + guideLine(.1 * c.W, g.l1, .72 * c.W, g.l1) + guideLine(.1 * c.W, g.l2, .72 * c.W, g.l2) + badge(.76 * c.W, g.l2, 2); },
+  measures: c => { const g = koenigeGeo(c); return [['Könige', 3, `Fußlinie <b>${cmOf(c, g.kings[0].yb)} cm</b> von oben · <b>${cmOf(c, g.kings[0].h)} cm</b> hoch`, `Abstand von links: ${g.kings.map(k => cmOf(c, k.x)).join(' · ')} cm`], ['Krippe', 1, `<b>${cmOf(c, g.crib.w)} cm</b> breit`, `Mitte ${cmOf(c, g.crib.x)} cm von links`], ['Schriftlinien', 2, `<b>${cmOf(c, g.l1)}</b> und <b>${cmOf(c, g.l2)} cm</b> von oben`, '„frohe“ und „weihnachten“']]; },
+  extra: [], tools: ['Fineliner 0,3 mm (wasserfest!)', 'Goldstift (optional für die Kronen)'],
+  tech: [['Ein', 'Strich', 'Jeder Mantel ist ein einziger Pinselzug: oben spitz ansetzen, nach unten immer fester drücken, unten rund abschließen.'], ['Linien', 'Lettering', 'Zuerst mit Lineal eine dünne Linie ziehen. Dann die Buchstaben weit auseinander so schreiben, dass sie an der Linie „hängen“ – die Linie läuft mitten durch.'], ['Erst', 'trocknen', 'Kronen, Geschenke und Krippenbeine erst mit Fineliner zeichnen, wenn die Farbe ganz trocken ist.']],
+  stepsF: c => [
+    {t: 'Vorzeichnen', b: '<p>Ganz leicht die Fußlinie und drei senkrechte Mittellinien für die Könige (Maße unter „Format & Maße“).</p>'},
+    {t: 'Mäntel', b: '<p>Drei rote Tropfen nebeneinander, mit kleinem Abstand. Rot ruhig mal heller, mal dunkler.</p>'},
+    {t: 'Köpfe und Krippe', b: '<p>Hautfarbene Kreise auf die Mäntel, rechts die braune Krippe und darauf einen gelben Strohhügel.</p>'},
+    {t: 'Fineliner', b: '<p>Wenn alles trocken ist: Zickzack-Kronen, kleine Geschenk-Quadrate, gekreuzte Krippenbeine.</p>'},
+    {t: 'Linien-Lettering', b: '<p>Zwei dünne Linien unten ziehen und „frohe“ / „weihnachten“ mit großen Abständen daran schreiben.</p>'}]
+});
+
+/* ---- Malerei: Winterbäume am See (Spiegelbild) ---- */
+function seeGeo(c) { return {hz: .5 * c.H, trees: [[.12, .2], [.26, .3], [.34, .16], [.47, .1], [.6, .27], [.7, .36], [.78, .18], [.9, .24]]}; }
+function bareTree(x, yb, h, seed, col, sw) {
+  const r = rng(seed);
+  let o = `<path d="M${f1(x)} ${f1(yb)} L${f1(x + (r() - .5) * h * .05)} ${f1(yb - h)}" stroke="${col}" stroke-width="${f1(sw)}" stroke-linecap="round"/>`;
+  for (let i = 0; i < 6; i++) {
+    const t = .35 + .55 * r(), y = yb - h * t, sg = i % 2 ? 1 : -1, L = h * (.18 + .2 * r()) * (1 - t * .5), a = (-90 + sg * (30 + 25 * r())) * DEG;
+    const ex = x + L * Math.cos(a), ey = y + L * Math.sin(a);
+    o += `<path d="M${f1(x)} ${f1(y)} Q${f1(x + L * .5 * Math.cos(a + sg * .3))} ${f1(y + L * .5 * Math.sin(a + sg * .3))} ${f1(ex)} ${f1(ey)}" stroke="${col}" stroke-width="${f1(sw * .45)}" fill="none" stroke-linecap="round"/>`;
+    o += `<path d="M${f1(ex - (ex - x) * .3)} ${f1(ey - (ey - y) * .3)} l${f1(sg * L * .25)} ${f1(-L * .25)}" stroke="${col}" stroke-width="${f1(sw * .25)}" fill="none"/>`;
+  }
+  return o;
+}
+function paintSee(c) {
+  const {W, H} = c, g = seeGeo(c);
+  const sky = linGrad([[0, '#9cc3e6'], [.35, '#f6e27a'], [.6, '#f3b36a'], [.8, '#e98b5d'], [1, '#9cc3e6']], 1, 0);
+  let o = `<defs>${sky.def}</defs><rect x="-10" y="-10" width="${W + 20}" height="${f1(H + 20)}" fill="url(#${sky.id})" filter="url(#f-wc)"/>`;
+  o += `<rect x="-10" y="${f1(g.hz)}" width="${W + 20}" height="${f1(H)}" fill="#7fa6cc" opacity=".25"/>`;
+  // Nebelbank am Ufer
+  const r = rng(77); let fog = '';
+  for (let i = 0; i < 14; i++) fog += `<ellipse cx="${f1(r() * W)}" cy="${f1(g.hz - H * .04 * r())}" rx="${f1(W * (.05 + .06 * r()))}" ry="${f1(H * (.04 + .05 * r()))}" fill="#555" opacity="${(.15 + .2 * r()).toFixed(2)}"/>`;
+  o += `<g filter="url(#f-wc)">${fog}</g>`;
+  const trees = g.trees.map(([x, h], i) => bareTree(x * W, g.hz, h * H, 900 + i, '#1b1b1b', W * .008)).join('');
+  o += trees;
+  o += `<g transform="translate(0 ${f1(2 * g.hz)}) scale(1 -1)" opacity=".35" filter="url(#f-blur)">${trees}</g>`;
+  for (let i = 0; i < 9; i++) { const y = g.hz + H * (.05 + .45 * i / 9); o += `<line x1="${f1(W * .1 * r())}" y1="${f1(y)}" x2="${f1(W * (.5 + .5 * r()))}" y2="${f1(y)}" stroke="#fff" stroke-width="1.2" opacity=".35"/>`; }
+  o += `<line x1="0" y1="${f1(g.hz)}" x2="${W}" y2="${f1(g.hz)}" stroke="#444" stroke-width="1.2" opacity=".5"/>`;
+  return o;
+}
+const see = mal2({
+  id: 'see', group: 'land', presets: LAND, title: 'Winterbäume am See (Spiegelbild)', teaser: 'Kahle Bäume am Ufer, dahinter ein Himmel in Gold, Orange und Blau – und alles spiegelt sich verschwommen im stillen Wasser.',
+  tags: ['für alle', 'Spiegelung', '1 Stunde + Trocknen'],
+  intro: 'Zuerst malst du nass in nass einen leuchtenden Abendhimmel über das ganze Blatt. Die Uferlinie in der Mitte ist die Spiegelachse: Nach oben wachsen schwarze, kahle Bäume, nach unten malst du dieselben Bäume nur blass, grau und verwischt – das ist ihr Spiegelbild im Wasser.',
+  legend: ['<b>Hintergrund</b> nass in nass: Blau, Gelb, Orange in breiten Bahnen', '<b>Uferlinie</b> genau in der Mitte – die Spiegelachse', '<b>Bäume</b> oben schwarz und scharf mit dünnem Pinsel', '<b>Spiegelbild</b> unten mit viel Wasser: grau, weich, ohne Details'],
+  paint: paintSee,
+  guides: c => { const g = seeGeo(c); return guideLine(0, g.hz, c.W, g.hz) + badge(18, g.hz - 18, 1) + g.trees.map(([x]) => guideLine(x * c.W, g.hz - 6, x * c.W, g.hz + 6)).join('') + badge(c.W - 20, g.hz + 22, 2); },
+  measures: c => { const g = seeGeo(c); return [['Uferlinie', 1, `<b>${cmOf(c, g.hz)} cm</b> von oben`, 'genau die Mitte = Spiegelachse'], ['Bäume', g.trees.length, `Höhe ${g.trees.map(t => cmOf(c, t[1] * c.H)).join(' · ')} cm`, `Fußpunkte von links: ${g.trees.map(t => cmOf(c, t[0] * c.W)).join(' · ')} cm`]]; },
+  extra: [], tools: ['Breiter Flachpinsel für den Hintergrund', 'Föhn (optional)'],
+  tech: [['Nass', 'in Nass', 'Das ganze Blatt mit klarem Wasser anfeuchten, dann Blau, Gelb und Orange in breiten Bahnen hineinsetzen. Die Farben fließen ineinander – nicht mehr herumstreichen!'], ['Spiegel', 'Achse', 'Tipp aus unserer Werkstatt: Das Blatt um 90° drehen. Dann malst du jeden Baum von der Mittellinie aus nach der einen Seite scharf und nach der anderen Seite blass – so liegen Baum und Spiegelbild genau gegenüber.'], ['Weich', 'Spiegeln', 'Für das Spiegelbild nur verdünntes Grau, auf leicht feuchtem Papier. Mit ein paar waagerechten, trockenen Pinselstrichen entstehen kleine Wellen.']],
+  stepsF: c => [
+    {t: 'Abkleben', b: '<p>Aquarellpapier rundum mit Malerkrepp auf eine feste Unterlage kleben – es wird sehr nass!</p>'},
+    {t: 'Himmel nass in nass', b: '<p>Blatt anfeuchten, Blau, Gelb und Orange in breiten Bahnen hineinsetzen. In der Mitte einen grauen Nebelstreifen. Gut trocknen lassen.</p>'},
+    {t: 'Uferlinie', b: '<p>Ganz leicht mit Bleistift die Mittellinie ziehen (Maße unter „Format & Maße“). Blatt um 90° drehen.</p>'},
+    {t: 'Bäume', b: '<p>Mit dünnem Pinsel und Schwarz die kahlen Bäume von der Linie aus malen: Stamm, dann Äste, die nach außen dünner werden.</p>'},
+    {t: 'Spiegelbild', b: '<p>Auf der anderen Seite der Linie dieselben Bäume mit stark verdünntem Grau, weich und ohne kleine Äste. Ein paar trockene Querstriche als Wellen.</p>'},
+    {t: 'Abziehen', b: '<p>Ganz trocken? Krepp langsam abziehen – der weiße Rand rahmt das Bild.</p>'}]
+});
+
 /* ---- Malerei: Weihnachtsstern (Poinsettie) ---- */
 function poinGeo(c) { return {cx: c.W / 2, cy: 0.44 * c.H, R: Math.min(0.42 * c.W, 0.32 * c.H)}; }
 function leafPath(cx, cy, len, w, ang) {
@@ -2930,7 +3071,7 @@ const fmathe = {
     {t: 'Forschen', b: '<p>Fotografieren, dann ein zweites Bild mit anderer Regel. Wer findet die schönste Zahl?</p>'}]; }
 };
 
-const PROJECTS = {tanne, stern, latte, bogen, stammrentier, faden, fmathe, advent, rentier, balken, masu, fenster, flocke, tuete, popup, licht, garnwichtel, aqtanne, kugeln, kranz, robin, poinsettie, kerzen, schnee, wichtel, kette, lebkuchen, dorf, nebel, polar, huette};
+const PROJECTS = {tanne, stern, latte, bogen, stammrentier, faden, fmathe, advent, rentier, balken, masu, fenster, flocke, tuete, popup, licht, garnwichtel, aqtanne, kugeln, kranz, robin, poinsettie, kerzen, ranken, schnee, wichtel, kette, lebkuchen, koenige, dorf, nebel, polar, huette, see};
 const GROUPS = {mal: [['karten', 'Weihnachtskarten-Werkstatt', 'Kartenmotive in Aquarell. Tipp: Postkarte A6 passt in einen C6-Umschlag, Quadratkarten 14,5 cm in 15,5 × 15,5 cm. Mit dem Format-Schalter rechnet jede Anleitung die Maße um.'], ['lustig', 'Lustige Motive', 'Zum Lachen – und perfekt für Kinder.'], ['land', 'Weihnachtliche Landschaften', 'Stimmungsvolle Winterbilder im Querformat – als Karte oder gerahmt als Geschenk.']]};
 const tabName = (p, t) => (p.tabNames && p.tabNames[t[0]]) || t[1];
 // Freie Fotos (Wikimedia Commons) – mit Bildnachweis
@@ -2948,14 +3089,25 @@ const PHOTOS = {
     author: 'Changku88', lic: 'CC BY-SA 4.0', licUrl: 'https://creativecommons.org/licenses/by-sa/4.0/deed.de',
     url: 'https://commons.wikimedia.org/wiki/File:OrigamiBoxes_5149.jpg'},
 };
+// Eigene Fotos aus unserer Werkstatt (Zwischenstände und fertige Karten)
+const OWN = (id, items, cap) => ({own: 1, cap, set: items.map(([n, w, h, label, alt]) => ({src: `img/eigene/${id}-${n}.jpg`, w, h, label, alt}))});
+Object.assign(PHOTOS, {
+  kranz: OWN('kranz', [[1, 750, 1000, 'Zwischenstand', 'Grüner Aquarellkranz, noch ohne Beeren'], [2, 1000, 750, 'Fertig', 'Fertige Kranzkarte mit roten Beeren, Schleife und Linien-Lettering']], 'Erst der grüne Blätterkranz, nach dem Trocknen Beeren und Schleife. Den Gruß „frohe weihnachten“ haben wir als Linien-Lettering quer über den Kranz geschrieben.'),
+  kerzen: OWN('kerzen', [[1, 1000, 750, 'Zwischenstand', 'Vier rote Kerzen mit orangen Flammen, noch ohne Kontur'], [2, 1000, 750, 'Fertig', 'Fertige Karte mit vier roten Kerzen und Linien-Lettering']], 'Variante auf weißem Grund: vier rote Kerzen mit Pinselstrich, Flammen orange – danach Konturen mit Fineliner und „frohe weihnachten“ als Linien-Lettering.'),
+  aqtanne: OWN('tanne', [[1, 750, 1000, 'Zwischenstand', 'Grüne Aquarelltanne mit blassem Spiegelbild darunter'], [2, 750, 1000, 'Lichterkette', 'Fertige Tannenkarte mit Lichterkette und goldenem Stern'], [3, 750, 1000, 'Kerzen', 'Fertige Tannenkarte mit roten Kerzen']], 'Unsere grüne Variante: Die Tanne bekommt unten ein blasses, verwischtes Spiegelbild. Fertig einmal mit Lichterkette und Stern, einmal mit roten Kerzen – daneben senkrechtes Linien-Lettering.'),
+  ranken: OWN('ranken', [[1, 1000, 750, 'Fertig', 'Karte mit hängenden Blattranken, rosa Kugeln und merry Christmas']], 'Unsere Karte: Ranken und Kugeln mit Aquarell getupft, dann alles mit Fineliner nachgezeichnet.'),
+  koenige: OWN('koenige', [[1, 1000, 750, 'Fertig', 'Karte mit drei roten Königen und Krippe, darunter frohe weihnachten']], 'Unsere Karte mit drei Königen, Krippe und Linien-Lettering.'),
+  see: OWN('see', [[1, 1000, 750, '1 · Hintergrund', 'Nass-in-Nass-Hintergrund in Blau, Gelb und Orange'], [2, 1000, 750, '2 · Bäume', 'Schwarze Bäume und graue Spiegelbilder auf dem Hintergrund'], [3, 1000, 750, '3 · Fertig', 'Fertiges Bild Winterbäume am See']], 'So ist unser Bild entstanden: erst der leuchtende Hintergrund nass in nass, dann Bäume und Spiegelbilder – zum Schluss das Klebeband abziehen.')
+});
 function photoHTML(id) {
   const f = PHOTOS[id]; if (!f) return '';
+  if (f.set) return `<figure class="photo photoset"><div class="pgrid ${f.set.length === 1 ? 'one' : ''}">${f.set.map(q => `<a href="${q.src}" target="_blank" rel="noopener"><img src="${q.src}" width="${q.w}" height="${q.h}" alt="${q.alt}" loading="lazy"><span class="ptag">${q.label}</span></a>`).join('')}</div><figcaption><b>Aus unserer Werkstatt:</b> ${f.cap}<span class="credit">Eigene Fotos · Tippen zum Vergrößern</span></figcaption></figure>`;
   return `<figure class="photo"><img src="${f.src}" width="${f.w}" height="${f.h}" alt="${f.alt}" loading="lazy"><figcaption>${f.cap}<span class="credit">Foto: ${f.author} · <a href="${f.licUrl}" target="_blank" rel="noopener">${f.lic}</a> · <a href="${f.url}" target="_blank" rel="noopener">Wikimedia Commons</a> · verkleinert</span></figcaption></figure>`;
 }
 const TABS = [['ziel', 'Was möchte ich?'], ['material', 'Was brauche ich?'], ['zuschnitt', 'Zuschnitt'], ['winkel', 'Winkel'], ['anleitung', 'Schritt für Schritt']];
 
 /* ---------------- Filter, Merkliste, Teilen, Drucken ---------------- */
-const META = {tanne: {out: 1}, stern: {}, latte: {kids: 1, out: 1}, advent: {kids: 1}, rentier: {kids: 1}, masu: {kids: 1, quick: 1}, fenster: {kids: 1, quick: 1}, flocke: {kids: 1, quick: 1}, tuete: {kids: 1, quick: 1}, aqtanne: {kids: 1}, kugeln: {kids: 1}, kranz: {kids: 1}, robin: {kids: 1}, schnee: {kids: 1, quick: 1}, wichtel: {kids: 1}, kette: {kids: 1, quick: 1}, lebkuchen: {kids: 1, quick: 1}, dorf: {}, nebel: {kids: 1}, polar: {}, huette: {kids: 1}, bogen: {}, balken: {kids: 1}, stammrentier: {kids: 1, out: 1}, popup: {kids: 1}, licht: {kids: 1, quick: 1, out: 1}, garnwichtel: {kids: 1}, poinsettie: {kids: 1}, kerzen: {}, faden: {kids: 1}, fmathe: {kids: 1}};
+const META = {tanne: {out: 1}, stern: {}, latte: {kids: 1, out: 1}, advent: {kids: 1}, rentier: {kids: 1}, masu: {kids: 1, quick: 1}, fenster: {kids: 1, quick: 1}, flocke: {kids: 1, quick: 1}, tuete: {kids: 1, quick: 1}, aqtanne: {kids: 1}, kugeln: {kids: 1}, kranz: {kids: 1}, robin: {kids: 1}, schnee: {kids: 1, quick: 1}, wichtel: {kids: 1}, kette: {kids: 1, quick: 1}, lebkuchen: {kids: 1, quick: 1}, dorf: {}, nebel: {kids: 1}, polar: {}, huette: {kids: 1}, bogen: {}, balken: {kids: 1}, stammrentier: {kids: 1, out: 1}, popup: {kids: 1}, licht: {kids: 1, quick: 1, out: 1}, garnwichtel: {kids: 1}, poinsettie: {kids: 1}, kerzen: {}, ranken: {}, koenige: {kids: 1, quick: 1}, see: {}, faden: {kids: 1}, fmathe: {kids: 1}};
 const FILTERS = [['all', 'Alle'], ['kids', 'Mit Kindern'], ['quick', 'Bis 30 Minuten'], ['out', 'Für draußen']];
 state.fav = state.fav || {};
 state.filter = state.filter || 'all';
