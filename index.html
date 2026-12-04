@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Werkstatt – Holz · Papier · Malerei</title>
+<title>Werkstatt – Holz · Papier · Malerei · Kochen</title>
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2b2118">
@@ -134,16 +134,19 @@ footer{max-width:860px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font
 .pgrid img{max-height:none;width:100%;height:auto;display:block}
 .ptag{position:absolute;left:6px;top:6px;background:rgba(43,33,24,.82);color:#fff;font-size:.72rem;font-weight:700;padding:3px 8px;border-radius:999px}
 h4.ch{margin:16px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
-.cattiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 6px}
+.cattiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 6px}
 .cattile{border:0;padding:0;border-radius:14px;overflow:hidden;cursor:pointer;background:var(--card);text-align:left;box-shadow:0 1px 0 var(--line);font:inherit;color:inherit}
 .cattile .ct-img{aspect-ratio:1/1;overflow:hidden}
 .cattile .ct-img svg{width:100%;height:100%;display:block}
 .cattile .ct-body{padding:8px 10px 10px}
 .cattile b{display:block;font-size:16px}
 .cattile span{font-size:12px;color:var(--muted)}
+@media (max-width:560px){.cattiles{grid-template-columns:repeat(2,1fr)}.cattile .ct-img{aspect-ratio:16/10}}
 .catsec{scroll-margin-top:60px}
 h2.sec{font-size:24px;margin:30px 4px 2px}
-h2.sec.cat-holz{color:#9b4a1f} h2.sec.cat-papier{color:#3b5b8a} h2.sec.cat-mal{color:#7b3f8c}
+h2.sec.cat-holz{color:#9b4a1f} h2.sec.cat-papier{color:#3b5b8a} h2.sec.cat-mal{color:#7b3f8c} h2.sec.cat-kochen{color:#2f7a46}
+.pcard.cat-kochen .tag{background:#e2f1e7;color:#2f7a46}
+.tline{margin:10px 0}.tl{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}.tt{font-weight:800;color:#2f7a46;font-variant-numeric:tabular-nums}
 .pcard.cat-papier .tag{background:#e3ebf5;color:#3b5b8a}
 .pcard.cat-mal .tag{background:#f0e4f4;color:#7b3f8c}
 .jbadge{display:inline-block;font-size:12px;font-weight:700;background:var(--green);color:#fff;border-radius:99px;padding:2px 10px;margin-bottom:6px}
@@ -251,7 +254,7 @@ details.abc p{margin:0 0 10px;font-size:15px}
 </defs></svg>
 <header>
   <button class="back" id="back" aria-label="Zurück" hidden>←</button>
-  <div class="htxt"><h1 id="htitle">Werkstatt</h1><div class="sub" id="hsub">Holz · Papier · Malerei</div></div>
+  <div class="htxt"><h1 id="htitle">Werkstatt</h1><div class="sub" id="hsub">Holz · Papier · Malerei · Kochen</div></div>
   <button id="music" class="musicbtn" aria-label="Weihnachtsmusik an" title="Weihnachtsmusik an"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 18.5a2.5 2.5 0 1 1-2-2.45V5l11-2v12.5a2.5 2.5 0 1 1-2-2.45V7.1L9 8.4z" fill="currentColor"/></svg></button>
 </header>
 <main id="app"></main>
@@ -329,7 +332,7 @@ const heroSVG = (inner, label) => `<svg viewBox="0 0 340 220" preserveAspectRati
 
 /* ---------------- Speicher ---------------- */
 const STORE = 'werkstatt-v1';
-let state = {tanne: {H: 1200, w: 'auto'}, stern: {H: 600, t: 18, d: 80}, latte: {H: 1500, form: '75', size: 'auto'}, advent: {H: 600}, rentier: {H: 150}, masu: {H: 80}, fenster: {H: 300, lagen: '2'}, flocke: {H: 150}, tuete: {H: 280, n: '10'}, aqtanne: {H: 105}, schnee: {H: 105}, wichtel: {H: 145}, kette: {H: 145}, kugeln: {H: 105}, kranz: {H: 145}, robin: {H: 105}, lebkuchen: {H: 105}, dorf: {H: 2100}, nebel: {H: 2100}, polar: {H: 2100}, huette: {H: 2100}, bogen: {H: 600}, balken: {H: 500, q: '70'}, stammrentier: {H: 700}, popup: {H: 148}, licht: {H: 250, n: '5'}, garnwichtel: {H: 200, farbe: 'natur', art: 'luftig'}, poinsettie: {H: 145}, kerzen: {H: 105}, ranken: {H: 1480}, koenige: {H: 1480}, see: {H: 2970}, faden: {H: 250, motiv: 'stern'}, fmathe: {H: 250, N: '36', pat: 'stern'}, done: {}, buy: {}, step: {}};
+let state = {tanne: {H: 1200, w: 'auto'}, stern: {H: 600, t: 18, d: 80}, latte: {H: 1500, form: '75', size: 'auto'}, advent: {H: 600}, rentier: {H: 150}, masu: {H: 80}, fenster: {H: 300, lagen: '2'}, flocke: {H: 150}, tuete: {H: 280, n: '10'}, aqtanne: {H: 105}, schnee: {H: 105}, wichtel: {H: 145}, kette: {H: 145}, kugeln: {H: 105}, kranz: {H: 145}, robin: {H: 105}, lebkuchen: {H: 105}, dorf: {H: 2100}, nebel: {H: 2100}, polar: {H: 2100}, huette: {H: 2100}, bogen: {H: 600}, balken: {H: 500, q: '70'}, stammrentier: {H: 700}, popup: {H: 148}, licht: {H: 250, n: '5'}, garnwichtel: {H: 200, farbe: 'natur', art: 'luftig'}, poinsettie: {H: 145}, kerzen: {H: 105}, ranken: {H: 1480}, pute: {H: 7500, essen: '17:30'}, koenige: {H: 1480}, see: {H: 2970}, faden: {H: 250, motiv: 'stern'}, fmathe: {H: 250, N: '36', pat: 'stern'}, done: {}, buy: {}, step: {}};
 try { const s = JSON.parse(localStorage.getItem(STORE) || 'null'); if (s) { const d = JSON.parse(JSON.stringify(state)); state = Object.assign(state, s); for (const k of Object.keys(d)) if (d[k] && typeof d[k] === 'object' && 'H' in d[k]) state[k] = Object.assign({}, d[k], s[k]); state.step = Object.assign({}, s.step); } } catch (e) {}
 const save = () => { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} };
 
@@ -3071,7 +3074,134 @@ const fmathe = {
     {t: 'Forschen', b: '<p>Fotografieren, dann ein zweites Bild mit anderer Regel. Wer findet die schönste Zahl?</p>'}]; }
 };
 
-const PROJECTS = {tanne, stern, latte, bogen, stammrentier, faden, fmathe, advent, rentier, balken, masu, fenster, flocke, tuete, popup, licht, garnwichtel, aqtanne, kugeln, kranz, robin, poinsettie, kerzen, ranken, schnee, wichtel, kette, lebkuchen, koenige, dorf, nebel, polar, huette, see};
+/* ================= KOCHEN ================= */
+const hm = m => { m = ((Math.round(m) % 1440) + 1440) % 1440; return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`; };
+const r15 = m => Math.round(m / 15) * 15;
+function puteCalc(g, essen) {
+  const w = g / 1000, [eh, em] = String(essen || '17:30').split(':').map(Number), E = eh * 60 + em;
+  const L = r15(1.17 * w * 60), done = E - 90, S = done - L;
+  return {H: g, w, E, L, done, S, ab: S - 45, pre: S - 75, water: S + r15(.54 * L), check: S + r15(.77 * L),
+    salt: Math.round(10 * w), apples: Math.max(2, Math.round(.4 * w)), oranges: Math.max(1, Math.round(.27 * w)), onions: Math.max(2, Math.round(.4 * w)),
+    pers: [Math.round(w * 1.6), Math.round(w * 2)], early: S - 75 < 5 * 60};
+}
+function turkeyArt(cx, cy, s, id = uid('tk')) {
+  const gb = `<radialGradient id="${id}" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#f2c27a"/><stop offset=".45" stop-color="#c97a35"/><stop offset="1" stop-color="#7a3c16"/></radialGradient>`;
+  const S = v => f1(v * s);
+  let o = `<defs>${gb}</defs>`;
+  const leg = (dx, dy, rot, k) => `<g transform="translate(${f1(cx + dx * s)} ${f1(cy + dy * s)}) rotate(${rot})"><ellipse cx="0" cy="0" rx="${S(34 * k)}" ry="${S(21 * k)}" fill="url(#${id})" stroke="#6b3412" stroke-width="${S(1)}"/><rect x="${S(28 * k)}" y="${S(-4 * k)}" width="${S(20 * k)}" height="${S(8 * k)}" rx="${S(3)}" fill="#f1e3c8"/><circle cx="${S(50 * k)}" cy="0" r="${S(7 * k)}" fill="#fff" stroke="#d8cdb8" stroke-width="${S(1)}" stroke-dasharray="${S(2)} ${S(1.5)}"/></g>`;
+  o += leg(52, -18, -38, .9);
+  o += `<path d="M${S(-92) * 1 + cx} ${f1(cy + 6 * s)} C${f1(cx - 92 * s)} ${f1(cy - 52 * s)} ${f1(cx - 30 * s)} ${f1(cy - 66 * s)} ${f1(cx + 20 * s)} ${f1(cy - 58 * s)} C${f1(cx + 78 * s)} ${f1(cy - 50 * s)} ${f1(cx + 98 * s)} ${f1(cy - 14 * s)} ${f1(cx + 92 * s)} ${f1(cy + 14 * s)} C${f1(cx + 84 * s)} ${f1(cy + 46 * s)} ${f1(cx - 80 * s)} ${f1(cy + 48 * s)} ${f1(cx - 92 * s)} ${f1(cy + 6 * s)}Z" fill="url(#${id})" stroke="#6b3412" stroke-width="${S(1.2)}"/>`;
+  o += `<path d="M${f1(cx - 40 * s)} ${f1(cy - 10 * s)} C${f1(cx - 20 * s)} ${f1(cy + 18 * s)} ${f1(cx + 30 * s)} ${f1(cy + 20 * s)} ${f1(cx + 46 * s)} ${f1(cy)}" fill="none" stroke="#7a3c16" stroke-width="${S(2)}" opacity=".45"/>`;
+  o += `<ellipse cx="${f1(cx - 30 * s)}" cy="${f1(cy - 34 * s)}" rx="${S(34)}" ry="${S(10)}" fill="#fff" opacity=".28" transform="rotate(-12 ${f1(cx - 30 * s)} ${f1(cy - 34 * s)})"/>`;
+  o += leg(64, 2, -24, 1);
+  return o;
+}
+function platter(cx, cy, rx) {
+  let o = `<ellipse cx="${cx}" cy="${cy + 4}" rx="${rx}" ry="${f1(rx * .22)}" fill="#000" opacity=".25" filter="url(#f-blur)"/><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${f1(rx * .22)}" fill="#f6f1e8" stroke="#d8cfc0"/><ellipse cx="${cx}" cy="${cy - 2}" rx="${f1(rx * .8)}" ry="${f1(rx * .16)}" fill="#ece5d8"/>`;
+  [[-.72, .02], [.7, .04], [-.45, .12], [.48, .12]].forEach(([dx, dy], i) => { const x = cx + dx * rx, y = cy + dy * rx; o += i < 2 ? `<circle cx="${f1(x)}" cy="${f1(y)}" r="9" fill="#f39b2b" stroke="#fbe1b5" stroke-width="2"/><path d="M${f1(x)} ${f1(y - 7)}V${f1(y + 7)}M${f1(x - 7)} ${f1(y)}H${f1(x + 7)}" stroke="#fbe1b5" stroke-width="1"/>` : `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="9" ry="4" fill="#3f7a3a"/><ellipse cx="${f1(x + 7)}" cy="${f1(y - 3)}" rx="7" ry="3" fill="#5b9a4c"/>`; });
+  return o;
+}
+function heroPute() {
+  let o = `<defs><linearGradient id="kw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1810"/><stop offset="1" stop-color="#4a2a1a"/></linearGradient></defs><rect width="340" height="220" fill="url(#kw)"/>`;
+  o += halo(60, 92, 110, 80, .5) + halo(290, 88, 100, 75, .45);
+  o += `<rect y="150" width="340" height="70" fill="#7a2626"/><rect y="150" width="340" height="4" fill="#fff" opacity=".18"/>`;
+  const candle = (x, h) => `<rect x="${x - 6}" y="${150 - h}" width="12" height="${h}" rx="2" fill="#f4ead6"/><path d="M${x} ${142 - h} q5 8 0 12 q-5 -4 0 -12Z" fill="#ffd36b" filter="url(#f-glow)"/>`;
+  o += candle(46, 56) + candle(66, 40) + candle(292, 50);
+  o += `<g opacity=".9">${branch(0, 158, 70, -12, 21)}${branch(340, 160, 70, 192, 22)}</g>`;
+  o += platter(170, 170, 128);
+  o += turkeyArt(160, 132, .95);
+  o += glowDots(sampleLine([[0, 18], [90, 30], [170, 22], [250, 32], [340, 20]], 20), 2);
+  return heroSVG(o, 'Gebratene Weihnachtspute auf einer Platte');
+}
+function puteSVG(c) {
+  let o = `<rect x="30" y="150" width="280" height="62" rx="8" fill="#5b5f66"/><rect x="36" y="150" width="268" height="54" rx="6" fill="#30343a"/>`;
+  o += `<rect x="38" y="186" width="264" height="16" rx="4" fill="#5aa0d8" opacity=".5"/>`;
+  const r = rng(5);
+  for (let i = 0; i < 11; i++) { const x = 52 + i * 24 + r() * 6, y = 180 + r() * 8; o += i % 3 === 0 ? `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="12" ry="8" fill="#e8d7a8" stroke="#b99f62"/>` : i % 3 === 1 ? `<rect x="${f1(x - 10)}" y="${f1(y - 5)}" width="20" height="10" rx="4" fill="#ee8a32"/>` : `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="10" ry="7" fill="#d7c9b0"/>`; }
+  o += turkeyArt(160, 128, 1.05, 'tkd');
+  o += `<clipPath id="cutw"><ellipse cx="128" cy="140" rx="44" ry="18"/></clipPath><ellipse cx="128" cy="140" rx="44" ry="18" fill="#4a2410"/><g clip-path="url(#cutw)"><circle cx="100" cy="142" r="10" fill="#e6c55a"/><circle cx="122" cy="136" r="9" fill="#f39b2b"/><circle cx="142" cy="146" r="10" fill="#c9b98a"/><circle cx="160" cy="136" r="8" fill="#e6c55a"/></g>`;
+  o += `<line x1="158" y1="58" x2="176" y2="98" stroke="#9aa3ad" stroke-width="4" stroke-linecap="round"/><path d="M158 58 C150 30 210 20 236 30" stroke="#555" stroke-width="2" fill="none"/><rect x="236" y="14" width="78" height="34" rx="6" fill="#1f2a33"/><text x="275" y="38" text-anchor="middle" font-size="17" font-weight="700" fill="#7ee08a">72 °C</text>`;
+  o += `<circle cx="176" cy="98" r="3.5" fill="#d33"/>`;
+  o += badge(140, 70, 1) + badge(78, 140, 2) + badge(320, 186, 3);
+  return `<svg viewBox="0 0 340 222" role="img" aria-label="Pute im Bräter mit Kerntemperaturfühler">${o}</svg>`;
+}
+function puteChart(c) {
+  const t0 = c.pre - 15, t1 = c.E + 15, X = t => 38 + (t - t0) / (t1 - t0) * 290, Y = v => 196 - v / 230 * 176;
+  let o = '';
+  [0, 70, 100, 150, 220].forEach(v => { o += `<line x1="38" y1="${f1(Y(v))}" x2="328" y2="${f1(Y(v))}" stroke="#e4ddd2"/><text x="33" y="${f1(Y(v) + 4)}" text-anchor="end" font-size="10" fill="#7a6a5a">${v}°</text>`; });
+  o += `<rect x="38" y="${f1(Y(72))}" width="290" height="${f1(Y(70) - Y(72))}" fill="#3d9a5b" opacity=".35"/>`;
+  const oven = [[c.pre, 20], [c.ab, 220], [c.S, 220], [c.S, 90], [c.done, 90], [c.done, 67], [c.E - 30, 67], [c.E - 30, 220], [c.E - 10, 220], [c.E - 10, 20]];
+  o += `<polyline points="${P2(oven.map(([t, v]) => [X(t), Y(v)]))}" fill="none" stroke="#c0392b" stroke-width="2.4" stroke-linejoin="round"/>`;
+  const core = [];
+  for (let t = c.ab; t <= c.E; t += 10) {
+    let v;
+    if (t <= c.S) v = 5 + 15 * (t - c.ab) / 45;
+    else if (t <= c.done) { const u = (t - c.S) / (c.done - c.S); v = 20 + 51 * (1 - Math.exp(-2.6 * u)) / (1 - Math.exp(-2.6)); }
+    else if (t <= c.E - 30) v = 71; else v = 71 + 4 * Math.min(1, (t - (c.E - 30)) / 20);
+    core.push([X(t), Y(v)]);
+  }
+  o += `<polyline points="${P2(core)}" fill="none" stroke="#2468b0" stroke-width="2.4"/>`;
+  const mark = (t, txt, v, lab = 1) => `<line x1="${f1(X(t))}" y1="196" x2="${f1(X(t))}" y2="${f1(Y(v))}" stroke="#8b7b6b" stroke-dasharray="3 3"/>` + (lab ? `<text x="${f1(X(t))}" y="210" text-anchor="middle" font-size="10" fill="#4a3b2e">${hm(t)}</text>` : '');
+  o += mark(c.ab, '', 220, 0) + mark(c.S, '', 220) + mark(c.check, '', 60) + mark(c.done, '', 90) + mark(c.E, '', 75);
+  o += `<circle cx="${f1(X(c.check))}" cy="${f1(Y(60))}" r="4" fill="#2468b0"/><text x="${f1(X(c.check) - 6)}" y="${f1(Y(60) - 8)}" text-anchor="end" font-size="10" fill="#2468b0">Kontrolle ~60°</text>`;
+  o += `<text x="42" y="14" font-size="11" font-weight="700" fill="#c0392b">― Ofen</text><text x="110" y="14" font-size="11" font-weight="700" fill="#2468b0">― Kern (Brust)</text><text x="210" y="14" font-size="11" font-weight="700" fill="#2f7a46">■ fertig 70–72 °C</text>`;
+  return `<svg viewBox="0 0 340 218" role="img" aria-label="Temperaturverlauf von Ofen und Pute">${o}</svg>`;
+}
+const tline = rows => `<div class="tline">${rows.map(([t, h, b]) => `<div class="tl"><div class="tt">${t}</div><div><b>${h}</b><div class="small">${b}</div></div></div>`).join('')}</div>`;
+const pute = {
+  id: 'pute', cat: 'kochen', title: 'Weihnachtspute (Niedrigtemperatur)', teaser: 'Saftige Pute mit Apfel-Orangen-Füllung, über Stunden bei 90 °C gegart, dazu eine selbst gemachte Soße aus dem Fond vom Vorabend.',
+  tags: ['Festessen', 'Vorbereitung am Vortag', 'ca. 12 Std. im Ofen'],
+  presets: [5000, 7500, 10000], range: [3000, 12000], sizeLabel: 'Gewicht der Pute', unit: {div: 1000, name: 'kg', dec: 1, step: .5, word: 'Pute'},
+  tabNames: {ziel: 'Was koche ich?', material: 'Einkaufsliste', zuschnitt: 'Freitag: Fond', winkel: 'Zeitplan & Temperatur', anleitung: 'Schritt für Schritt'},
+  matNames: ['Pute & Füllung', 'Fond & Soße', 'Küchenhelfer'], drawHead: 'So liegt die Pute im Ofen',
+  calc: () => puteCalc(state.pute.H, state.pute.essen), thumb: () => heroPute(),
+  sizeExtra() { return `<label class="custom">Essen um <select data-k="essen">${['13:00', '16:00', '17:30', '18:30', '19:30'].map(v => `<option ${state.pute.essen === v ? 'selected' : ''}>${v}</option>`).join('')}</select> Uhr</label>`; },
+  ziel(c) {
+    return `<div class="panel"><h3>Was koche ich?</h3><p>Eine ${fmt(c.w, 1)}-kg-Pute, gefüllt mit Äpfeln, Orangen und Zwiebeln. Sie liegt auf einem Gemüsebett und gart nach kurzem Anbraten viele Stunden bei nur 90 °C. So bleibt die Brust saftig. Am Freitagabend kochst du aus Hals, Innereien und Gemüse einen kräftigen Fond, aus dem am Samstag die Soße wird.</p>
+      <div class="facts"><div class="fact"><b>${fmt(c.w, 1)} kg</b><span>ca. ${c.pers[0]}–${c.pers[1]} Personen</span></div><div class="fact"><b>${hm(c.pre)}</b><span>Ofen an (Samstag)</span></div><div class="fact"><b>70–72 °C</b><span>Kern der Brust</span></div><div class="fact"><b>${hm(c.E)}</b><span>Essen</span></div></div>
+      <div class="note"><b>Das Wichtigste vorweg:</b> Die Uhrzeiten sind Richtwerte. Entscheidend ist der <b>Kerntemperaturfühler</b> in der dicksten Stelle der Brust (nicht am Knochen). Bei 70–72 °C ist die Brust fertig, danach bei 65–70 °C warmhalten.</div>
+      ${c.early ? `<div class="note"><b>Achtung, sehr früher Start:</b> Bei dieser Essenszeit müsste der Ofen schon um ${hm(c.pre)} Uhr an. Wähle eine spätere Essenszeit oder eine kleinere Pute.</div>` : ''}
+      <div class="drawing">${puteSVG(c)}${legend(['<b>Fühler</b> schräg in die dickste Stelle der Brust, nicht an den Knochen', '<b>Füllung</b> aus Äpfeln, Orangen und Zwiebeln, locker und grob', '<b>Gemüsebett</b> mit 300–400 ml Wasser, daraus wird später der Bratensaft'])}</div>
+      <div class="safe"><b>Hygiene bei Geflügel:</b> Nach dem Hantieren mit roher Pute Hände, Brett und Messer heiß abwaschen. Die Füllung wird nicht direkt gegessen, sondern zum Schluss in der Soße aufgekocht.</div></div>`;
+  },
+  material(c) {
+    return {wood: [`Pute, <b>${fmt(c.w, 1)} kg</b> (Hals und Innereien für den Fond aufheben)`, `<b>ca. ${c.salt} g</b> grobes Salz (10 g pro kg), dazu Pfeffer`, `Füllung: <b>${c.apples} Äpfel, ${c.oranges} Orangen, ${c.onions} Zwiebeln</b>, nach Belieben ein paar Zweige Thymian oder Beifuß`, 'Gemüsebett: 2 Zwiebeln, 2 Möhren, 1 Stück Knollensellerie (ca. 100 g), 300–400 ml Wasser', 'Zum Bepinseln: ca. 40 g flüssige Butter oder etwas Wasser'],
+      small: ['Hals, Herz und Magen der Pute (<b>ohne Leber</b>, die macht die Soße bitter), ideal dazu 2–3 Putenflügel oder -hälse, zusammen ca. 800 g', '2 Zwiebeln, 2 Möhren, 150 g Knollensellerie, 1 Stange Lauch, 1 Apfel, ½ Orange', '2 EL Pflanzenöl, 2 EL Tomatenmark', '250 ml Rotwein oder Portwein – <i>ohne Alkohol:</i> 200 ml roter Traubensaft und 1–2 EL Balsamico oder Rotweinessig (dann beim Abschmecken keinen Zucker)', 'ca. 1,5 l kaltes Wasser', '2 Lorbeerblätter, 3 Zweige Thymian, 2 Nelken, 1 TL Pfefferkörner', 'Zum Fertigstellen: 2 EL Mehl oder 2 EL Speisestärke, 30 g kalte Butter, Salz, Pfeffer, evtl. 1 Prise Zucker'],
+      tools: ['Kerntemperaturfühler (am besten einer, der im Ofen bleibt)', 'Tiefes Backblech oder Bräter, dazu der Ofenrost und ein flaches Blech', 'Küchengarn oder Rouladennadeln zum Verschließen', 'Großer Topf, feines Sieb, Schöpfkelle, evtl. Fetttrennkanne', 'Backpinsel, zwei Pfannenwender oder Ofenhandschuhe'], extra: ''};
+  },
+  zuschnitt(c) {
+    return `<div class="panel"><h3>Freitagabend: Pute salzen und Fond kochen</h3><p>Am Vorabend wird die Pute gesalzen und der Fond für die Soße gekocht. Das spart am Samstag viel Zeit und Stress.</p>
+      ${tline([['nach dem Abholen', 'Pute salzen', `Hals und Innereien herausnehmen, die Pute trocken tupfen und innen und außen gleichmäßig mit ca. ${c.salt} g Salz einreiben. Unabgedeckt in den Kühlschrank stellen – so wird das Fleisch würziger und die Haut trocknet an. Ist der Kühlschrank zu klein: abgedeckt an einem Ort unter 4 °C lagern (Balkon, Garage).`], ['ca. 45 Min.', 'Rösten', 'Ofen auf 220 °C vorheizen. Hals, Flügel, Herz und Magen grob zerteilen, Gemüse, Apfel und Orange grob würfeln. Alles mit dem Öl auf dem tiefen Blech kräftig braun rösten. Nach etwa 30 Minuten das Tomatenmark untermischen.'], ['ca. 10 Min.', 'Ablöschen', 'Alles in einen großen Topf geben. Das heiße Blech mit Wein (oder Saft) ablöschen, den Bratensatz mit einem Pfannenwender lösen und mit in den Topf geben. Kurz aufkochen.'], ['2–3 Std.', 'Simmern', 'Wasser und Gewürze dazugeben, <b>nicht salzen</b> (die Pute ist schon gesalzen). Leise simmern lassen, nicht sprudelnd kochen.'], ['danach', 'Abseihen', 'Durch das Sieb abgießen, Gemüse und Knochen gut ausdrücken. Abkühlen lassen und über Nacht in den Kühlschrank stellen.']])}
+      <div class="note"><b>Vorher prüfen:</b> Passen Pute und Blech zusammen in den Ofen?</div></div>`;
+  },
+  winkel(c) {
+    return `<div class="panel"><h3>Zeitplan für Samstag · Essen um ${hm(c.E)}</h3><p class="small muted">Für eine ${fmt(c.w, 1)}-kg-Pute rechnet die Seite mit etwa ${fmt(c.L / 60, 1)} Stunden bei 90 °C. Andere Größe oder Essenszeit oben einstellen – der Plan rechnet sich neu.</p>
+      <div class="drawing">${puteChart(c)}</div>
+      ${tline([[hm(c.pre), 'Vorheizen und füllen', 'Ofen 220 °C Ober-/Unterhitze, Gemüsebett ins Blech, Pute füllen, auf das Gemüse setzen'], [hm(c.ab), 'Anbraten', '45 Minuten bei 220 °C'], [hm(c.S), 'Niedrigtemperatur', 'Ofen auf 90 °C, Fühler in die Brust'], [hm(c.water), 'Wasser prüfen', 'nachgießen, falls es knapp wird'], [hm(c.check), 'Kontrolle', 'Brust ca. 60 °C? Deutlich darunter: Ofen auf 110 °C'], [hm(c.done), 'Brust 70–72 °C', 'Ofen auf 65–70 °C, warmhalten (geht 1–2 Std.)'], [hm(c.E - 50), 'Fond einkochen', 'entfetten, auf ca. 600 ml einkochen'], [hm(c.E - 30), 'Knusprig', 'auf den Rost, bepinseln, 220 °C Umluft oder Grill, 15–20 Min.'], [hm(c.E - 25), 'Bratensaft', 'durchsieben, Fett abschöpfen'], [hm(c.E - 20), 'Soße binden', 'Mehlschwitze oder Speisestärke'], [hm(c.E - 10), 'Füllung in die Soße', 'Äpfel und Zwiebeln durchdrücken, Orangen nur ausdrücken, abschmecken'], [hm(c.E), 'Tranchieren und essen', 'Frohe Weihnachten!']])}
+      <h4>Wichtige Hinweise</h4><ul class="plist"><li><b>Kerntemperatur vor Uhrzeit:</b> Ist die Pute früher fertig, einfach bei 65–70 °C warmhalten. Hängt sie hinterher, Ofen auf 100–110 °C hochstellen.</li><li><b>Keulen</b> dürfen wärmer werden (80 °C und mehr), dann sind sie zarter. Durch die Hitzephasen am Anfang und Ende bekommen sie meist genug ab.</li><li><b>Füllung</b> locker und grob geschnitten lassen, damit die Wärme auch innen ankommt.</li><li><b>Salz:</b> Weil die Pute schon gesalzen ist, die Soße erst ganz am Ende abschmecken.</li></ul></div>`;
+  },
+  steps(c) {
+    return [
+      {t: 'Freitag · Pute salzen', b: `<p>Hals und Innereien herausnehmen, Pute trocken tupfen und innen und außen mit ca. ${c.salt} g Salz einreiben. Unabgedeckt in den Kühlschrank (oder abgedeckt unter 4 °C auf Balkon/Garage).</p>`},
+      {t: 'Freitag · Rösten', b: '<p>Ofen 220 °C. Hals, Flügel, Herz und Magen grob zerteilen, Gemüse, Apfel und Orange würfeln, mit Öl auf dem tiefen Blech ca. 45 Minuten kräftig braun rösten. Nach 30 Minuten das Tomatenmark untermischen.</p>'},
+      {t: 'Freitag · Ablöschen', b: '<p>Alles in den Topf. Blech mit Wein oder Saft ablöschen, Bratensatz lösen und dazugeben, kurz aufkochen.</p>'},
+      {t: 'Freitag · Fond simmern', b: '<p>Wasser und Gewürze dazu, <b>nicht salzen</b>. 2–3 Stunden leise simmern. Durchsieben, gut ausdrücken, abkühlen lassen und über Nacht kalt stellen.</p>'},
+      {t: `${hm(c.pre)} · Vorheizen und füllen`, b: '<p>Ofen auf 220 °C Ober-/Unterhitze. Zwiebeln halbieren, Möhren und Sellerie grob schneiden, ins Blech, 300–400 ml Wasser angießen. Äpfel, Orangen und Zwiebeln grob vierteln oder achteln und die Pute <b>locker</b> füllen. Öffnung verschließen, pfeffern, mit der Brust nach oben aufs Gemüse setzen.</p>'},
+      {t: `${hm(c.ab)} · Anbraten`, b: '<p>Pute in den Ofen schieben und 45 Minuten bei 220 °C anbraten.</p>'},
+      {t: `${hm(c.S)} · Auf 90 °C`, b: '<p>Ofen auf 90 °C herunterschalten. Kerntemperaturfühler schräg in die dickste Stelle der Brust stecken – nicht an den Knochen.</p>'},
+      {t: `ca. ${hm(c.water)} · Wasser prüfen`, b: '<p>Wasserstand im Blech prüfen und nachgießen, falls es knapp wird. Sonst brennt der Bratensaft an und wird bitter.</p>'},
+      {t: `ca. ${hm(c.check)} · Kontrolle`, b: '<p>Die Brust sollte bei etwa 60 °C liegen. Deutlich darunter? Ofen auf 110 °C hochstellen.</p>'},
+      {t: `ca. ${hm(c.done)} · Brust 70–72 °C`, b: '<p>Ofen auf 65–70 °C stellen und die Pute darin warmhalten. Das geht problemlos 1–2 Stunden.</p>'},
+      {t: `${hm(c.E - 50)} · Fond einkochen`, b: '<p>Fett vom kalten Fond abheben. Fond aufkochen und auf etwa 600 ml einkochen.</p>'},
+      {t: `${hm(c.E - 30)} · Knusprig machen`, b: '<p>Pute vorsichtig vom Gemüsebett auf den Ofenrost heben, flaches Blech darunter. Haut mit Butter oder Wasser bepinseln, Ofen auf 220 °C Umluft (oder Grill), 15–20 Minuten. <b>Dabeibleiben</b>, damit nichts verbrennt.</p>'},
+      {t: `${hm(c.E - 25)} · Bratensaft`, b: '<p>Bratensaft samt Gemüse aus dem tiefen Blech durchs Sieb gießen, Gemüse gut ausdrücken. Fett abschöpfen (oder Fetttrennkanne).</p>'},
+      {t: `${hm(c.E - 20)} · Soße binden`, b: '<p>2 EL vom Fett erhitzen, 2 EL Mehl darin hellbraun anschwitzen, mit dem eingekochten Fond aufgießen, Bratensaft dazu und unter Rühren köcheln, bis die Soße bindet. Alternativ: 2 EL Speisestärke kalt anrühren, einrühren, 1 Minute aufkochen.</p>'},
+      {t: `${hm(c.E - 10)} · Füllung in die Soße`, b: '<p>Pute aus dem Ofen nehmen, Füllung herauslöffeln. Äpfel und Zwiebeln durch das Sieb in die Soße drücken, Orangen nur ausdrücken (die Schale macht bitter). Soße aufkochen, mit Salz, Pfeffer und evtl. einer Prise Zucker abschmecken, zum Schluss die kalte Butter einrühren.</p>'},
+      {t: `${hm(c.E)} · Tranchieren und essen`, b: '<p>Pute tranchieren und servieren. Frohe Weihnachten!</p>'}];
+  }
+};
+
+const PROJECTS = {tanne, stern, latte, bogen, stammrentier, faden, fmathe, advent, rentier, balken, masu, fenster, flocke, tuete, popup, licht, garnwichtel, aqtanne, kugeln, kranz, robin, poinsettie, kerzen, ranken, schnee, wichtel, kette, lebkuchen, koenige, dorf, nebel, polar, huette, see, pute};
 const GROUPS = {mal: [['karten', 'Weihnachtskarten-Werkstatt', 'Kartenmotive in Aquarell. Tipp: Postkarte A6 passt in einen C6-Umschlag, Quadratkarten 14,5 cm in 15,5 × 15,5 cm. Mit dem Format-Schalter rechnet jede Anleitung die Maße um.'], ['lustig', 'Lustige Motive', 'Zum Lachen – und perfekt für Kinder.'], ['land', 'Weihnachtliche Landschaften', 'Stimmungsvolle Winterbilder im Querformat – als Karte oder gerahmt als Geschenk.']]};
 const tabName = (p, t) => (p.tabNames && p.tabNames[t[0]]) || t[1];
 // Freie Fotos (Wikimedia Commons) – mit Bildnachweis
@@ -3107,7 +3237,7 @@ function photoHTML(id) {
 const TABS = [['ziel', 'Was möchte ich?'], ['material', 'Was brauche ich?'], ['zuschnitt', 'Zuschnitt'], ['winkel', 'Winkel'], ['anleitung', 'Schritt für Schritt']];
 
 /* ---------------- Filter, Merkliste, Teilen, Drucken ---------------- */
-const META = {tanne: {out: 1}, stern: {}, latte: {kids: 1, out: 1}, advent: {kids: 1}, rentier: {kids: 1}, masu: {kids: 1, quick: 1}, fenster: {kids: 1, quick: 1}, flocke: {kids: 1, quick: 1}, tuete: {kids: 1, quick: 1}, aqtanne: {kids: 1}, kugeln: {kids: 1}, kranz: {kids: 1}, robin: {kids: 1}, schnee: {kids: 1, quick: 1}, wichtel: {kids: 1}, kette: {kids: 1, quick: 1}, lebkuchen: {kids: 1, quick: 1}, dorf: {}, nebel: {kids: 1}, polar: {}, huette: {kids: 1}, bogen: {}, balken: {kids: 1}, stammrentier: {kids: 1, out: 1}, popup: {kids: 1}, licht: {kids: 1, quick: 1, out: 1}, garnwichtel: {kids: 1}, poinsettie: {kids: 1}, kerzen: {}, ranken: {}, koenige: {kids: 1, quick: 1}, see: {}, faden: {kids: 1}, fmathe: {kids: 1}};
+const META = {tanne: {out: 1}, stern: {}, latte: {kids: 1, out: 1}, advent: {kids: 1}, rentier: {kids: 1}, masu: {kids: 1, quick: 1}, fenster: {kids: 1, quick: 1}, flocke: {kids: 1, quick: 1}, tuete: {kids: 1, quick: 1}, aqtanne: {kids: 1}, kugeln: {kids: 1}, kranz: {kids: 1}, robin: {kids: 1}, schnee: {kids: 1, quick: 1}, wichtel: {kids: 1}, kette: {kids: 1, quick: 1}, lebkuchen: {kids: 1, quick: 1}, dorf: {}, nebel: {kids: 1}, polar: {}, huette: {kids: 1}, bogen: {}, balken: {kids: 1}, stammrentier: {kids: 1, out: 1}, popup: {kids: 1}, licht: {kids: 1, quick: 1, out: 1}, garnwichtel: {kids: 1}, poinsettie: {kids: 1}, kerzen: {}, ranken: {}, koenige: {kids: 1, quick: 1}, see: {}, pute: {}, faden: {kids: 1}, fmathe: {kids: 1}};
 const FILTERS = [['all', 'Alle'], ['kids', 'Mit Kindern'], ['quick', 'Bis 30 Minuten'], ['out', 'Für draußen']];
 state.fav = state.fav || {};
 state.filter = state.filter || 'all';
@@ -3182,10 +3312,10 @@ function homeHTML() {
   const all = Object.values(PROJECTS), f = state.filter;
   const match = p => f === 'all' || (META[p.id] || {})[f];
   const card = p => `<a class="pcard cat-${p.cat}" href="#/${p.id}/ziel"><div class="thumb">${p.thumb()}</div><div class="body">${p.junior ? '<span class="jbadge">Junior · ab 10</span>' : ''}${state.fav[p.id] ? '<span class="fbadge">★ gemerkt</span>' : ''}<h3>${p.title}</h3><p>${p.teaser}</p><div class="tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div></div></a>`;
-  const cats = [['holz', 'Holz', 'Sägen, schrauben, leimen – große Deko für drinnen und draußen. Mit Junior-Projekten ab 10.', heroTanne()], ['papier', 'Papier', 'Falten, schneiden, kleben – am Küchentisch, für Groß und Klein.', heroFenster()], ['mal', 'Malerei', 'Aquarell: Weihnachtskarten, lustige Motive und winterliche Landschaften.', polar.thumb()]];
+  const cats = [['holz', 'Holz', 'Sägen, schrauben, leimen – große Deko für drinnen und draußen. Mit Junior-Projekten ab 10.', heroTanne()], ['papier', 'Papier', 'Falten, schneiden, kleben – am Küchentisch, für Groß und Klein.', heroFenster()], ['mal', 'Malerei', 'Aquarell: Weihnachtskarten, lustige Motive und winterliche Landschaften.', polar.thumb()], ['kochen', 'Kochen', 'Das Festessen: Rezepte mit Einkaufsliste, Zeitplan und Schritt-für-Schritt-Anleitung.', heroPute()]];
   const mine = all.filter(p => state.fav[p.id] || (state.done[p.id] || []).length);
   let h = `<div class="hero"><h2>Was machst du heute?</h2><p>Rubrik wählen, Projekt aussuchen, Größe einstellen – Material, Maße, Winkel und Anleitung rechnen sich automatisch.</p><button id="musichero" class="musichero ${music.playing ? 'on' : ''}">${musicHeroHTML()}</button></div>
-    <div class="cattiles">${cats.map(([id, name, txt, img]) => `<button class="cattile cat-${id}" data-cat="${id}"><div class="ct-img">${img}</div><div class="ct-body"><b>${name}</b><span>${all.filter(p => p.cat === id).length} Projekte</span></div></button>`).join('')}</div>
+    <div class="cattiles">${cats.map(([id, name, txt, img]) => `<button class="cattile cat-${id}" data-cat="${id}"><div class="ct-img">${img}</div><div class="ct-body"><b>${name}</b><span>${((n) => n === 1 ? '1 Projekt' : n + ' Projekte')(all.filter(p => p.cat === id).length)}</span></div></button>`).join('')}</div>
     <a class="abclink" href="#/abc"><b>Werkzeug- & Technik-ABC</b><span>Sicher arbeiten, Sägen, Leimen, Papier, Aquarell →</span></a>`;
   if (mine.length) h += `<div class="panel mine"><h3>Meine Projekte</h3>${mine.map(p => { const n = stepsOf(p), d = (state.done[p.id] || []).length; return `<a class="mrow" href="#/${p.id}/${d ? 'anleitung' : 'ziel'}"><span class="mt">${state.fav[p.id] ? '★ ' : ''}${p.title}</span><span class="mp"><span class="progress"><span style="width:${n ? Math.round(d / n * 100) : 0}%"></span></span><small>${d} / ${n}</small></span></a>`; }).join('')}</div>`;
   h += `<div class="filters">${FILTERS.map(([id, name]) => `<button class="chip ${f === id ? 'on' : ''}" data-filter="${id}">${name}</button>`).join('')}</div>`;
@@ -3206,14 +3336,15 @@ function render() {
   if (!pid) {
     back.hidden = true;
     document.getElementById('htitle').textContent = 'Werkstatt';
-    document.getElementById('hsub').textContent = 'Holz · Papier · Malerei';
+    document.getElementById('hsub').textContent = 'Holz · Papier · Malerei · Kochen';
     app.innerHTML = homeHTML();
     return;
   }
   const p = PROJECTS[pid], st = state[pid], c = p.calc();
   back.hidden = false;
   document.getElementById('htitle').textContent = p.title;
-  const sizeTxt = p.formats ? `Format: ${(FORMATS[st.H] || FORMATS[105]).name}` : `Größe: ${fmt(st.H / 10)} cm`;
+  const U = p.unit || {div: 10, name: 'cm', dec: 0, step: 1, word: 'Größe'};
+  const sizeTxt = p.formats ? `Format: ${(FORMATS[st.H] || FORMATS[105]).name}` : `${U.word}: ${fmt(st.H / U.div, U.dec)} ${U.name}`;
   document.getElementById('hsub').textContent = sizeTxt;
   if (tab === 'druck') { app.innerHTML = renderPrint(p, c, sizeTxt); return; }
   if (tab === 'vorlage' && p.templateInner) { app.innerHTML = renderTemplate(p, c); return; }
@@ -3223,8 +3354,8 @@ function render() {
     html = `<div class="sizebar"><div class="lbl">Format</div><div class="chips">${p.presets.map(h => `<button class="chip ${+st.H === h ? 'on' : ''}" data-h="${h}">${FORMATS[h].name}</button>`).join('')}</div>`;
   } else {
     html = `<div class="sizebar"><div class="lbl">${p.sizeLabel || 'Größe (Gesamthöhe)'}</div><div class="chips">
-    ${p.presets.map(h => `<button class="chip ${+st.H === h ? 'on' : ''}" data-h="${h}">${fmt(h / 10)} cm</button>`).join('')}
-    ${p.noCustom ? '' : `<label class="custom">eigene: <input type="number" inputmode="numeric" min="${p.range[0] / 10}" max="${p.range[1] / 10}" step="1" value="${isPreset ? '' : fmt(st.H / 10)}" placeholder="cm" id="hcustom"> cm</label>`}</div>
+    ${p.presets.map(h => `<button class="chip ${+st.H === h ? 'on' : ''}" data-h="${h}">${fmt(h / U.div, U.dec)} ${U.name}</button>`).join('')}
+    ${p.noCustom ? '' : `<label class="custom">eigene: <input type="number" inputmode="decimal" min="${p.range[0] / U.div}" max="${p.range[1] / U.div}" step="${U.step}" value="${isPreset ? '' : fmt(st.H / U.div, U.dec)}" placeholder="${U.name}" id="hcustom"> ${U.name}</label>`}</div>
     ${p.sizeExtra(c) ? `<div class="row2">${p.sizeExtra(c)}</div>` : ''}`;
   }
   html += `<div class="toolbar"><button class="tbtn ${state.fav[pid] ? 'on' : ''}" data-fav="1">${state.fav[pid] ? '★ Gemerkt' : '☆ Merken'}</button><button class="tbtn" data-share="1">Teilen</button><a class="tbtn" href="#/${pid}/druck">Drucken / PDF</a></div></div>`;
@@ -3241,7 +3372,7 @@ function renderPrint(p, c, sizeTxt) {
     <div class="ph"><div><h1>${p.title}</h1><p><b>${sizeTxt}</b></p><p class="muted">${p.teaser}</p></div><div class="qr">${qrSVG(url)}<small>Online-Anleitung<br>mit Rechner</small></div></div>
     <div class="heroimg">${p.thumb()}</div>
     ${p.ziel(c)}
-    <div class="panel"><h3>Was brauche ich?</h3><h4>${p.id === 'garnwichtel' ? 'Garn, Karton &amp; Bart' : p.cat === 'papier' ? 'Papier' : p.cat === 'mal' ? 'Papier & Farben' : p.id === 'rentier' ? 'Äste' : 'Holz'}</h4>${ul(mat.wood)}${mat.extra}<h4>Kleinteile</h4>${ul(mat.small)}<h4>Werkzeug</h4>${ul(mat.tools)}</div>
+    <div class="panel"><h3>Was brauche ich?</h3><h4>${p.matNames ? p.matNames[0] : p.id === 'garnwichtel' ? 'Garn, Karton &amp; Bart' : p.cat === 'papier' ? 'Papier' : p.cat === 'mal' ? 'Papier & Farben' : p.id === 'rentier' ? 'Äste' : 'Holz'}</h4>${ul(mat.wood)}${mat.extra}<h4>${p.matNames ? p.matNames[1] : 'Kleinteile'}</h4>${ul(mat.small)}<h4>${p.matNames ? p.matNames[2] : 'Werkzeug'}</h4>${ul(mat.tools)}</div>
     ${p.zuschnitt(c)}
     ${p.winkel(c)}
     <div class="panel"><h3>Schritt für Schritt</h3><ol class="psteps">${steps.map(s => `<li><b>${s.t}</b>${s.b}</li>`).join('')}</ol></div>
@@ -3251,17 +3382,17 @@ function renderPrint(p, c, sizeTxt) {
 function renderTab(p, tab, c) {
   const idx = TABS.findIndex(t => t[0] === tab), nxt = TABS[idx + 1];
   const nextLink = nxt ? `<a class="next" href="#/${p.id}/${nxt[0]}">Weiter: ${tabName(p, nxt)} →</a>` : '';
-  if (tab === 'ziel') return `<div class="heroimg">${p.thumb()}</div>` + photoHTML(p.id) + p.ziel(c).replace('<div class="drawing">', `<h4 class="ch">${p.cat === 'mal' ? 'So sieht es aus' : 'Konzeptzeichnung mit Maßen'}</h4><div class="drawing">`) + nextLink;
+  if (tab === 'ziel') return `<div class="heroimg">${p.thumb()}</div>` + photoHTML(p.id) + p.ziel(c).replace('<div class="drawing">', `<h4 class="ch">${p.drawHead || (p.cat === 'mal' ? 'So sieht es aus' : 'Konzeptzeichnung mit Maßen')}</h4><div class="drawing">`) + nextLink;
   if (tab === 'zuschnitt') return p.zuschnitt(c) + nextLink;
   if (tab === 'winkel') return p.winkel(c) + nextLink;
   if (tab === 'material') {
     const mat = p.material(c), key = p.id + '-' + c.H;
     const buy = state.buy[key] || [];
     const list = (arr, off) => arr.map((t, i) => `<label class="check ${buy.includes(off + i) ? 'done' : ''}"><input type="checkbox" data-buy="${off + i}" ${buy.includes(off + i) ? 'checked' : ''}><span>${t}</span></label>`).join('');
-    return `<div class="panel"><h3>Einkaufs- und Werkzeugliste</h3><p class="small muted">Zum Abhaken – wird auf diesem Gerät gespeichert.</p>
-      <h4>${p.id === "garnwichtel" ? "Garn, Karton &amp; Bart" : p.cat === "papier" ? "Papier" : p.cat === "mal" ? "Papier & Farben" : p.id === "rentier" ? "Äste" : "Holz"}</h4>${list(mat.wood, 0)}${mat.extra}
-      <h4>Kleinteile</h4>${list(mat.small, 100)}
-      <h4>Werkzeug</h4>${list(mat.tools, 200)}</div>` + nextLink;
+    return `<div class="panel"><h3>${p.cat === 'kochen' ? 'Einkaufsliste' : 'Einkaufs- und Werkzeugliste'}</h3><p class="small muted">Zum Abhaken – wird auf diesem Gerät gespeichert.</p>
+      <h4>${p.matNames ? p.matNames[0] : p.id === "garnwichtel" ? "Garn, Karton &amp; Bart" : p.cat === "papier" ? "Papier" : p.cat === "mal" ? "Papier & Farben" : p.id === "rentier" ? "Äste" : "Holz"}</h4>${list(mat.wood, 0)}${mat.extra}
+      <h4>${p.matNames ? p.matNames[1] : 'Kleinteile'}</h4>${list(mat.small, 100)}
+      <h4>${p.matNames ? p.matNames[2] : 'Werkzeug'}</h4>${list(mat.tools, 200)}</div>` + nextLink;
   }
   if (tab === 'anleitung') {
     const steps = p.steps(c), done = state.done[p.id] || [];
@@ -3315,9 +3446,9 @@ app.addEventListener('change', e => {
   const {pid} = route();
   const el = e.target;
   if (el.id === 'hcustom') {
-    const p = PROJECTS[pid], v = Math.round(parseFloat(String(el.value).replace(',', '.')) * 10);
+    const p = PROJECTS[pid], U = p.unit || {div: 10, name: 'cm'}, v = Math.round(parseFloat(String(el.value).replace(',', '.')) * U.div);
     if (v >= p.range[0] && v <= p.range[1]) { state[pid].H = v; save(); render(); }
-    else { el.value = ''; alert(`Bitte eine Höhe zwischen ${p.range[0] / 10} und ${p.range[1] / 10} cm eingeben.`); }
+    else { el.value = ''; alert(`Bitte einen Wert zwischen ${fmt(p.range[0] / U.div)} und ${fmt(p.range[1] / U.div)} ${U.name} eingeben.`); }
   } else if (el.dataset.k) {
     state[pid][el.dataset.k] = el.value; save(); render();
   } else if (el.dataset.buy != null) {

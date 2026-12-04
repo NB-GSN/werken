@@ -1,4 +1,4 @@
-# Werkstatt – Holz · Papier · Malerei
+# Werkstatt – Holz · Papier · Malerei · Kochen
 
 Interaktive Bastel- und Werkanleitungen mit Größenrechner, Konzeptzeichnungen und Schritt-für-Schritt-Anleitung.
 
@@ -42,3 +42,6 @@ QR-Codes: [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) 
 ## Eigene Fotos
 - `img/eigene/` – Fotos unserer eigenen Karten und Bilder (Zwischenstände und fertig): Kranz, Kerzen, Tannen, Kugel-Ranken, Drei Könige, Winterbäume am See.
 - Neue Malerei-Projekte nach diesen Vorlagen: **Kugel-Ranken mit Lettering**, **Drei Könige an der Krippe**, **Winterbäume am See (Spiegelbild)**.
+
+## Kochen
+- **Weihnachtspute (Niedrigtemperatur)**: Gewicht und Essenszeit einstellbar, Einkaufsliste, Fond am Vorabend, Zeitplan mit Temperaturkurve, Schritt-für-Schritt-Anleitung.
