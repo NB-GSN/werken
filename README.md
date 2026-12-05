@@ -44,4 +44,5 @@ QR-Codes: [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) 
 - Neue Malerei-Projekte nach diesen Vorlagen: **Kugel-Ranken mit Lettering**, **Drei Könige an der Krippe**, **Winterbäume am See (Spiegelbild)**.
 
 ## Kochen
+- **Petersilienwurzel-Suppe mit Bresaola-Spieß**: für 1–16 Personen umrechenbar, Vorbereiten, Zeitplan, Schritte.
 - **Weihnachtspute (Niedrigtemperatur)**: Gewicht und Essenszeit einstellbar, Einkaufsliste, Fond am Vorabend, Zeitplan mit Temperaturkurve, Schritt-für-Schritt-Anleitung.

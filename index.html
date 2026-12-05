@@ -332,7 +332,7 @@ const heroSVG = (inner, label) => `<svg viewBox="0 0 340 220" preserveAspectRati
 
 /* ---------------- Speicher ---------------- */
 const STORE = 'werkstatt-v1';
-let state = {tanne: {H: 1200, w: 'auto'}, stern: {H: 600, t: 18, d: 80}, latte: {H: 1500, form: '75', size: 'auto'}, advent: {H: 600}, rentier: {H: 150}, masu: {H: 80}, fenster: {H: 300, lagen: '2'}, flocke: {H: 150}, tuete: {H: 280, n: '10'}, aqtanne: {H: 105}, schnee: {H: 105}, wichtel: {H: 145}, kette: {H: 145}, kugeln: {H: 105}, kranz: {H: 145}, robin: {H: 105}, lebkuchen: {H: 105}, dorf: {H: 2100}, nebel: {H: 2100}, polar: {H: 2100}, huette: {H: 2100}, bogen: {H: 600}, balken: {H: 500, q: '70'}, stammrentier: {H: 700}, popup: {H: 148}, licht: {H: 250, n: '5'}, garnwichtel: {H: 200, farbe: 'natur', art: 'luftig'}, poinsettie: {H: 145}, kerzen: {H: 105}, ranken: {H: 1480}, pute: {H: 7500, essen: '17:30'}, koenige: {H: 1480}, see: {H: 2970}, faden: {H: 250, motiv: 'stern'}, fmathe: {H: 250, N: '36', pat: 'stern'}, done: {}, buy: {}, step: {}};
+let state = {tanne: {H: 1200, w: 'auto'}, stern: {H: 600, t: 18, d: 80}, latte: {H: 1500, form: '75', size: 'auto'}, advent: {H: 600}, rentier: {H: 150}, masu: {H: 80}, fenster: {H: 300, lagen: '2'}, flocke: {H: 150}, tuete: {H: 280, n: '10'}, aqtanne: {H: 105}, schnee: {H: 105}, wichtel: {H: 145}, kette: {H: 145}, kugeln: {H: 105}, kranz: {H: 145}, robin: {H: 105}, lebkuchen: {H: 105}, dorf: {H: 2100}, nebel: {H: 2100}, polar: {H: 2100}, huette: {H: 2100}, bogen: {H: 600}, balken: {H: 500, q: '70'}, stammrentier: {H: 700}, popup: {H: 148}, licht: {H: 250, n: '5'}, garnwichtel: {H: 200, farbe: 'natur', art: 'luftig'}, poinsettie: {H: 145}, kerzen: {H: 105}, ranken: {H: 1480}, pute: {H: 7500, essen: '17:30'}, suppe: {H: 4}, koenige: {H: 1480}, see: {H: 2970}, faden: {H: 250, motiv: 'stern'}, fmathe: {H: 250, N: '36', pat: 'stern'}, done: {}, buy: {}, step: {}};
 try { const s = JSON.parse(localStorage.getItem(STORE) || 'null'); if (s) { const d = JSON.parse(JSON.stringify(state)); state = Object.assign(state, s); for (const k of Object.keys(d)) if (d[k] && typeof d[k] === 'object' && 'H' in d[k]) state[k] = Object.assign({}, d[k], s[k]); state.step = Object.assign({}, s.step); } } catch (e) {}
 const save = () => { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} };
 
@@ -366,7 +366,7 @@ function planHTML(bars, stock) {
   return `<svg viewBox="0 0 ${W} ${y}" role="img" aria-label="Zuschnittplan">${out}</svg>`;
 }
 
-const partsTable = rows => `<table class="parts"><tr><th>Teil</th><th>Maß und Schnitte</th></tr>${rows.map(r => `<tr><td><b>${r[0]}</b><br><span class="muted small">${r[1]} Stück</span></td><td><div class="num">${r[2]}</div><div class="small muted">${r[3]}</div></td></tr>`).join('')}</table>`;
+const partsTable = (rows, hd = ['Teil', 'Maß und Schnitte']) => `<table class="parts"><tr><th>${hd[0]}</th><th>${hd[1]}</th></tr>${rows.map(r => `<tr><td><b>${r[0]}</b><br><span class="muted small">${typeof r[1] === 'string' ? r[1] : r[1] + ' Stück'}</span></td><td><div class="num">${r[2]}</div><div class="small muted">${r[3]}</div></td></tr>`).join('')}</table>`;
 
 /* ---------------- Bauteil-Zeichnung ---------------- */
 // Viereck: Außenkante oben von 0 bis outer, Innenkante unten von off bis off+inner
@@ -3201,7 +3201,91 @@ const pute = {
   }
 };
 
-const PROJECTS = {tanne, stern, latte, bogen, stammrentier, faden, fmathe, advent, rentier, balken, masu, fenster, flocke, tuete, popup, licht, garnwichtel, aqtanne, kugeln, kranz, robin, poinsettie, kerzen, ranken, schnee, wichtel, kette, lebkuchen, koenige, dorf, nebel, polar, huette, see, pute};
+/* ---- Kochen: Petersilienwurzel-Suppe ---- */
+function suppeCalc(n) {
+  n = +n || 4; const f = n / 4;
+  const g = (v, st = 10) => Math.max(st, Math.round(v * f / st) * st);
+  const el = v => { const x = Math.round(v * f * 2) / 2; return fmt(Math.max(.5, x), x % 1 ? 1 : 0); };
+  const st = v => Math.max(1, Math.round(v * f));
+  return {H: n, n, f, wurzel: g(600, 50), kart: g(200, 25), zwiebel: st(1), knobi: st(1), oel: el(3), oelTopf: el(2), bruehe: g(1000, 50), kokos: g(250, 25), zitrone: el(2), kerne: el(2), peter: g(15, 5), kernoel: el(2), bres: st(8), brot: g(100, 25), spiesse: n};
+}
+const ml = v => v >= 1000 ? `${fmt(v / 1000, v % 1000 === 0 ? 0 : v % 100 === 0 ? 1 : 2)} l` : `${v} ml`;
+function soupBowl(cx, cy, r, o = {}) {
+  const id = uid('sb');
+  let s = `<defs><radialGradient id="${id}" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#fbf0c9"/><stop offset=".7" stop-color="#efdca0"/><stop offset="1" stop-color="#d9c07a"/></radialGradient></defs>`;
+  s += `<ellipse cx="${cx}" cy="${f1(cy + r * .12)}" rx="${f1(r * 1.08)}" ry="${f1(r * .62)}" fill="#000" opacity=".35" filter="url(#f-blur)"/>`;
+  s += `<ellipse cx="${cx}" cy="${cy}" rx="${f1(r)}" ry="${f1(r * .58)}" fill="#1d2420" stroke="#39423b" stroke-width="2"/>`;
+  s += `<ellipse cx="${cx}" cy="${f1(cy + r * .02)}" rx="${f1(r * .82)}" ry="${f1(r * .46)}" fill="url(#${id})"/>`;
+  // Kürbiskernöl-Schlieren
+  s += `<path d="M${f1(cx - r * .55)} ${f1(cy + r * .1)} C${f1(cx - r * .3)} ${f1(cy + r * .34)} ${f1(cx + r * .1)} ${f1(cy + r * .3)} ${f1(cx + r * .2)} ${f1(cy + r * .12)} S${f1(cx + r * .52)} ${f1(cy - r * .05)} ${f1(cx + r * .6)} ${f1(cy + r * .1)}" fill="none" stroke="#4a2a22" stroke-width="${f1(r * .05)}" stroke-linecap="round" opacity=".85"/>`;
+  const rr = rng(33);
+  for (let i = 0; i < 9; i++) { const x = cx + (rr() - .5) * r * 1.2, y = cy + (rr() - .5) * r * .55, a = rr() * 180; s += `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(r * .05)}" ry="${f1(r * .028)}" fill="#2e3a24" transform="rotate(${f1(a)} ${f1(x)} ${f1(y)})"/>`; }
+  for (let i = 0; i < 7; i++) { const x = cx + (rr() - .5) * r * 1.1, y = cy + (rr() - .5) * r * .5; s += `<path d="M${f1(x)} ${f1(y)} l${f1(r * .04)} ${f1(-r * .03)} l${f1(r * .02)} ${f1(r * .04)}z" fill="#5fa04a"/>`; }
+  if (o.skewer !== false) {
+    const x0 = cx - r * 1.05, y0 = cy + r * .05, x1 = cx + r * .7, y1 = cy - r * .55;
+    s += `<line x1="${f1(x0)}" y1="${f1(y0)}" x2="${f1(x1)}" y2="${f1(y1)}" stroke="#d9b98a" stroke-width="${f1(r * .035)}" stroke-linecap="round"/>`;
+    for (let k = 0; k < 4; k++) {
+      const t = .38 + k * .15, x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t;
+      s += k % 2 ? `<rect x="${f1(x - r * .08)}" y="${f1(y - r * .08)}" width="${f1(r * .16)}" height="${f1(r * .16)}" rx="${f1(r * .02)}" fill="#e3b665" stroke="#b78435" transform="rotate(-18 ${f1(x)} ${f1(y)})"/>` : `<path d="M${f1(x - r * .1)} ${f1(y + r * .06)} C${f1(x - r * .14)} ${f1(y - r * .16)} ${f1(x + r * .1)} ${f1(y - r * .2)} ${f1(x + r * .11)} ${f1(y)} C${f1(x + r * .06)} ${f1(y + r * .1)} ${f1(x - r * .05)} ${f1(y + r * .12)} ${f1(x - r * .1)} ${f1(y + r * .06)}Z" fill="#b5373a" stroke="#7d1f24"/><path d="M${f1(x - r * .05)} ${f1(y - r * .05)} q${f1(r * .06)} ${f1(-r * .06)} ${f1(r * .1)} 0" stroke="#e6a0a0" fill="none" stroke-width="1"/>`;
+    }
+  }
+  return s;
+}
+function heroSuppe() {
+  let o = `<defs><linearGradient id="sw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f3b2e"/><stop offset="1" stop-color="#11241b"/></linearGradient></defs><rect width="340" height="220" fill="url(#sw)"/>`;
+  o += halo(250, 40, 120, 70, .3);
+  o += `<path d="M268 14 q14 28 0 52 h-22 q-14 -24 0 -52z" fill="#fff" opacity=".12"/><rect x="255" y="66" width="4" height="36" fill="#fff" opacity=".12"/>`;
+  o += soupBowl(160, 130, 112);
+  o += glowDots(sampleLine([[0, 16], [100, 26], [200, 18], [340, 28]], 16), 1.8);
+  return heroSVG(o, 'Cremige Petersilienwurzel-Suppe mit Bresaola-Spieß');
+}
+function suppeSVG(c) {
+  let o = `<rect width="340" height="240" rx="10" fill="#1f3b2e"/>` + soupBowl(160, 128, 120);
+  o += badge(236, 150, 1) + badge(90, 120, 2) + badge(292, 56, 3);
+  return `<svg viewBox="0 0 340 240" role="img" aria-label="Angerichtete Suppe mit Spieß">${o}</svg>`;
+}
+const suppe = {
+  id: 'suppe', cat: 'kochen', title: 'Petersilienwurzel-Suppe mit Bresaola-Spieß', teaser: 'Samtige Wurzelsuppe mit Kokosmilch, Kürbiskernöl und gerösteten Kernen – dazu knusprige Brot-Bresaola-Spieße. Die perfekte Vorspeise fürs Festessen.',
+  tags: ['Vorspeise', 'einfach', 'ca. 45 Minuten'],
+  presets: [2, 4, 6, 8], range: [1, 16], sizeLabel: 'Für wie viele Personen?', unit: {div: 1, name: 'Pers.', dec: 0, step: 1, txt: h => `Für ${h} Personen`},
+  tabNames: {ziel: 'Was koche ich?', material: 'Einkaufsliste', zuschnitt: 'Vorbereiten', winkel: 'Zeitplan', anleitung: 'Schritt für Schritt'},
+  matNames: ['Für die Suppe', 'Topping & Spieße', 'Küchenhelfer'], drawHead: 'So wird angerichtet',
+  calc: () => suppeCalc(state.suppe.H), thumb: () => heroSuppe(), sizeExtra: () => '',
+  ziel(c) {
+    return `<div class="panel"><h3>Was koche ich?</h3><p>Petersilienwurzeln schmecken mild-nussig, ein bisschen nach Petersilie und Sellerie. Mit Kartoffeln gekocht und mit Kokosmilch püriert wird daraus eine samtige, helle Suppe. Grüne Kürbiskernöl-Schlieren, geröstete Kerne und ein Spieß aus Bresaola und Brotwürfeln machen sie festlich.</p>
+      <div class="facts"><div class="fact"><b>${c.n} Pers.</b><span>als Vorspeise für mehr</span></div><div class="fact"><b>ca. 45 Min.</b><span>davon 20 köcheln</span></div><div class="fact"><b>●○○</b><span>einfach</span></div><div class="fact"><b>ca. 490 kcal</b><span>pro Portion</span></div></div>
+      <div class="drawing">${suppeSVG(c)}${legend(['<b>Kürbiskernöl</b> in Schlieren über die Suppe träufeln', '<b>Kürbiskerne</b> (geröstet) und gehackte Petersilie darüberstreuen', '<b>Spieß</b> aus Bresaola-Röllchen und goldbraunen Brotwürfeln quer über den Teller legen'])}</div>
+      <div class="note"><b>Vorbereiten fürs Festessen:</b> Die Suppe lässt sich am Vortag kochen und pürieren. Kerne, Brotwürfel und Spieße erst kurz vor dem Servieren machen, damit alles knusprig bleibt.</div>
+      <div class="safe"><b>Varianten:</b> Ohne Fleisch die Spieße nur mit Brotwürfeln und etwas Ziegenkäse oder geröstetem Kürbis stecken. Statt Kokosmilch geht auch Sahne.</div>
+      <p class="small muted">Rezeptidee aus einem Supermarkt-Kundenmagazin, für die Werkstatt neu aufgeschrieben und auf die Personenzahl umrechenbar gemacht.</p></div>`;
+  },
+  material(c) {
+    return {wood: [`<b>${c.wurzel} g</b> Petersilienwurzeln`, `<b>${c.kart} g</b> Kartoffeln, mehligkochend`, `<b>${c.zwiebel}</b> Zwiebel${c.zwiebel > 1 ? 'n' : ''} und <b>${c.knobi}</b> Knoblauchzehe${c.knobi > 1 ? 'n' : ''}`, `<b>${c.oel} EL</b> Rapsöl`, `<b>${ml(c.bruehe)}</b> Gemüsebrühe`, `<b>${c.kokos} ml</b> Kokosmilch`, `Salz, Pfeffer, Muskat, <b>${c.zitrone} EL</b> Zitronensaft`],
+      small: [`<b>${c.kerne} EL</b> Kürbiskerne`, `<b>${c.kernoel} EL</b> Kürbiskernöl`, `<b>${c.peter} g</b> Petersilie`, `<b>${c.bres}</b> Scheiben Bresaola (luftgetrockneter Rinderschinken)`, `<b>${c.brot} g</b> Ciabatta`],
+      tools: ['Großer Topf', 'Pürierstab', 'Pfanne', `${c.spiesse} Holzspieße`, 'Sparschäler, Messer, Brett'], extra: ''};
+  },
+  zuschnitt(c) {
+    return `<div class="panel"><h3>Vorbereiten</h3><p>Alles einmal schnippeln, dann geht das Kochen ganz entspannt.</p>
+      ${partsTable([['Petersilienwurzeln', `${c.wurzel} g`, 'schälen, in <b>ca. 2 cm</b> Würfel', 'gleich groß, dann werden sie gleichzeitig weich'], ['Kartoffeln', `${c.kart} g`, 'schälen, in <b>ca. 2 cm</b> Würfel', 'mehligkochend – macht die Suppe sämig'], ['Zwiebel und Knoblauch', `${c.zwiebel} + ${c.knobi}`, 'schälen, <b>fein</b> würfeln', ''], ['Ciabatta', `${c.brot} g`, 'in <b>ca. 1,5 cm</b> Würfel', `für ${c.spiesse} Spieße`], ['Bresaola', `${c.bres} Scheiben`, 'locker aufrollen', '2 Röllchen pro Spieß'], ['Petersilie', `${c.peter} g`, 'waschen, trocken schütteln, hacken', '']], ['Zutat', 'So schneiden'])}
+      <div class="note"><b>Tipp:</b> Petersilienwurzeln sehen aus wie Pastinaken, sind aber schlanker und riechen nach Petersilie. Notfalls gehen auch Pastinaken – dann wird die Suppe etwas süßer.</div></div>`;
+  },
+  winkel(c) {
+    return `<div class="panel"><h3>Zeitplan</h3><p class="small muted">Während die Suppe köchelt, ist Zeit für Topping und Spieße.</p>
+      ${tline([['0:00', 'Schnippeln', 'Gemüse, Brot und Petersilie vorbereiten (ca. 15 Min.)'], ['0:15', 'Andünsten', 'Zwiebel, Knoblauch, dann Wurzeln und Kartoffeln in Öl anbraten'], ['0:20', 'Köcheln', 'Brühe dazu, ca. 20 Min. köcheln lassen'], ['0:20', 'parallel: Topping', 'Kerne ohne Fett rösten, Brotwürfel goldbraun braten, Spieße stecken'], ['0:40', 'Pürieren', 'Kokosmilch dazu, fein pürieren, abschmecken'], ['0:45', 'Anrichten', 'Kürbiskernöl, Kerne, Petersilie, Spieß – servieren']])}</div>`;
+  },
+  steps(c) {
+    return [
+      {t: 'Schnippeln', b: `<p>Petersilienwurzeln und Kartoffeln schälen und würfeln, Zwiebel und Knoblauch fein würfeln (Größen unter „Vorbereiten“).</p>`},
+      {t: 'Andünsten', b: `<p>${c.oelTopf} EL Öl im Topf erhitzen. Zwiebel darin glasig dünsten, Knoblauch kurz mitgaren. Dann Wurzeln und Kartoffeln dazugeben und ein paar Minuten anbraten.</p>`},
+      {t: 'Köcheln', b: `<p>Mit ${ml(c.bruehe)} Brühe aufgießen, aufkochen und etwa 20 Minuten köcheln lassen, bis das Gemüse weich ist.</p>`},
+      {t: 'Kerne rösten', b: '<p>In der Zwischenzeit die Kürbiskerne in einer Pfanne ohne Fett rösten, bis sie knacken und duften. Herausnehmen.</p>'},
+      {t: 'Brot und Spieße', b: `<p>Brotwürfel im restlichen Öl in derselben Pfanne rundum goldbraun braten. Bresaola aufrollen und abwechselnd mit Brot auf ${c.spiesse} Spieße stecken. Petersilie hacken.</p>`},
+      {t: 'Pürieren', b: `<p>Kokosmilch zur Suppe geben und alles fein pürieren. Mit Salz, Pfeffer, Muskat und ${c.zitrone} EL Zitronensaft abschmecken.</p>`},
+      {t: 'Anrichten', b: '<p>Suppe in Teller füllen, Kürbiskernöl in Schlieren darüberträufeln, Kerne und Petersilie darüberstreuen. Spieße dazulegen – guten Appetit!</p>'}];
+  }
+};
+
+const PROJECTS = {tanne, stern, latte, bogen, stammrentier, faden, fmathe, advent, rentier, balken, masu, fenster, flocke, tuete, popup, licht, garnwichtel, aqtanne, kugeln, kranz, robin, poinsettie, kerzen, ranken, schnee, wichtel, kette, lebkuchen, koenige, dorf, nebel, polar, huette, see, suppe, pute};
 const GROUPS = {mal: [['karten', 'Weihnachtskarten-Werkstatt', 'Kartenmotive in Aquarell. Tipp: Postkarte A6 passt in einen C6-Umschlag, Quadratkarten 14,5 cm in 15,5 × 15,5 cm. Mit dem Format-Schalter rechnet jede Anleitung die Maße um.'], ['lustig', 'Lustige Motive', 'Zum Lachen – und perfekt für Kinder.'], ['land', 'Weihnachtliche Landschaften', 'Stimmungsvolle Winterbilder im Querformat – als Karte oder gerahmt als Geschenk.']]};
 const tabName = (p, t) => (p.tabNames && p.tabNames[t[0]]) || t[1];
 // Freie Fotos (Wikimedia Commons) – mit Bildnachweis
@@ -3237,7 +3321,7 @@ function photoHTML(id) {
 const TABS = [['ziel', 'Was möchte ich?'], ['material', 'Was brauche ich?'], ['zuschnitt', 'Zuschnitt'], ['winkel', 'Winkel'], ['anleitung', 'Schritt für Schritt']];
 
 /* ---------------- Filter, Merkliste, Teilen, Drucken ---------------- */
-const META = {tanne: {out: 1}, stern: {}, latte: {kids: 1, out: 1}, advent: {kids: 1}, rentier: {kids: 1}, masu: {kids: 1, quick: 1}, fenster: {kids: 1, quick: 1}, flocke: {kids: 1, quick: 1}, tuete: {kids: 1, quick: 1}, aqtanne: {kids: 1}, kugeln: {kids: 1}, kranz: {kids: 1}, robin: {kids: 1}, schnee: {kids: 1, quick: 1}, wichtel: {kids: 1}, kette: {kids: 1, quick: 1}, lebkuchen: {kids: 1, quick: 1}, dorf: {}, nebel: {kids: 1}, polar: {}, huette: {kids: 1}, bogen: {}, balken: {kids: 1}, stammrentier: {kids: 1, out: 1}, popup: {kids: 1}, licht: {kids: 1, quick: 1, out: 1}, garnwichtel: {kids: 1}, poinsettie: {kids: 1}, kerzen: {}, ranken: {}, koenige: {kids: 1, quick: 1}, see: {}, pute: {}, faden: {kids: 1}, fmathe: {kids: 1}};
+const META = {tanne: {out: 1}, stern: {}, latte: {kids: 1, out: 1}, advent: {kids: 1}, rentier: {kids: 1}, masu: {kids: 1, quick: 1}, fenster: {kids: 1, quick: 1}, flocke: {kids: 1, quick: 1}, tuete: {kids: 1, quick: 1}, aqtanne: {kids: 1}, kugeln: {kids: 1}, kranz: {kids: 1}, robin: {kids: 1}, schnee: {kids: 1, quick: 1}, wichtel: {kids: 1}, kette: {kids: 1, quick: 1}, lebkuchen: {kids: 1, quick: 1}, dorf: {}, nebel: {kids: 1}, polar: {}, huette: {kids: 1}, bogen: {}, balken: {kids: 1}, stammrentier: {kids: 1, out: 1}, popup: {kids: 1}, licht: {kids: 1, quick: 1, out: 1}, garnwichtel: {kids: 1}, poinsettie: {kids: 1}, kerzen: {}, ranken: {}, koenige: {kids: 1, quick: 1}, see: {}, pute: {}, suppe: {quick: 0}, faden: {kids: 1}, fmathe: {kids: 1}};
 const FILTERS = [['all', 'Alle'], ['kids', 'Mit Kindern'], ['quick', 'Bis 30 Minuten'], ['out', 'Für draußen']];
 state.fav = state.fav || {};
 state.filter = state.filter || 'all';
@@ -3344,7 +3428,7 @@ function render() {
   back.hidden = false;
   document.getElementById('htitle').textContent = p.title;
   const U = p.unit || {div: 10, name: 'cm', dec: 0, step: 1, word: 'Größe'};
-  const sizeTxt = p.formats ? `Format: ${(FORMATS[st.H] || FORMATS[105]).name}` : `${U.word}: ${fmt(st.H / U.div, U.dec)} ${U.name}`;
+  const sizeTxt = p.formats ? `Format: ${(FORMATS[st.H] || FORMATS[105]).name}` : (U.txt ? U.txt(st.H) : `${U.word}: ${fmt(st.H / U.div, U.dec)} ${U.name}`);
   document.getElementById('hsub').textContent = sizeTxt;
   if (tab === 'druck') { app.innerHTML = renderPrint(p, c, sizeTxt); return; }
   if (tab === 'vorlage' && p.templateInner) { app.innerHTML = renderTemplate(p, c); return; }
